@@ -1,4 +1,5 @@
-// Base de datos del mapa. CANCIONES es lo que se ve: una canción favorita por artista.
+// Base de datos del mapa. CANCIONES es lo que se ve: una canción favorita por artista
+// (Bad Bunny tiene dos: una plena y una salsa).
 // OTRAS guarda el resto de la playlist y no se muestra. Para cambiar una favorita,
 // intercambia las dos líneas. Para sumar una canción nueva, agrega una línea en CANCIONES.
 //   [título, artista, lugar, género, [ids de YouTube]]
@@ -33,7 +34,8 @@ window.GENEROS = {
   porro: { nombre: "Porro", color: "#e6a15c", centro: true },
   champeta: { nombre: "Champeta", color: "#99ff00", centro: true },
   currulao: { nombre: "Currulao", color: "#0033ff", centro: true },
-  bambuco: { nombre: "Bambuco", color: "#9977ff", centro: true }
+  bambuco: { nombre: "Bambuco", color: "#9977ff", centro: true },
+  plena: { nombre: "Plena", color: "#ff7a5c", centro: true }
 };
 
 // isla: "espana", "canarias" o "bronx" dibuja el lugar en su recuadro aparte, fuera del continente.
@@ -87,6 +89,7 @@ window.LUGARES = {
 
 window.CANCIONES = [
   ["Envolver", "Anitta", "rio", "urbano", ["hFCjGiawJi4"]],
+  ["DtMF", "Bad Bunny", "vegabaja", "plena", ["v9T_MGfzq7I"]],
   ["Baile inolvidable", "Bad Bunny", "vegabaja", "salsa", ["a1Femq4NPxs", "2Y4zvxK0wYM"]],
   ["Latinoamérica", "Calle 13", "sanjuan", "fusion", ["DkFJE8ZdeG8"]],
   ["Desencuentro", "Residente y Soko", "sanjuan", "fusion", ["5xGqUompVVQ"]],
@@ -154,7 +157,6 @@ window.CANCIONES = [
 
 // Guardadas, no se muestran en el mapa.
 window.OTRAS = [
-  ["DtMF", "Bad Bunny", "vegabaja", "urbano", ["v9T_MGfzq7I"]],
   ["Turista", "Bad Bunny", "vegabaja", "bolero", ["H7-7TXXnw8I"]],
   ["La noche de anoche", "Bad Bunny y Rosalía", "vegabaja", "urbano", ["f5omY8jVrSM"]],
   ["Ojos color sol", "Calle 13 y Silvio Rodríguez", "sanjuan", "fusion", ["1Nr_tqkMsJs"]],
