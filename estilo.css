@@ -22,14 +22,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 .punto:hover .aro,.punto.activo .aro{stroke:var(--tinta);stroke-width:3}
 .punto:focus-visible .aro{stroke:var(--arena);stroke-width:4}
 
-#panel{position:fixed;left:12px;top:12px;width:258px;padding:14px 16px 16px;border-radius:14px;background:var(--mar);color:var(--tierra)}
+#panel{position:fixed;left:12px;top:12px;width:258px;padding:14px 16px 16px;border-radius:14px;max-height:calc(100% - 24px);overflow-y:auto;scrollbar-width:thin;background:var(--mar);color:var(--tierra)}
 h1{font:700 37px/1 "Sansita Swashed",Georgia,serif;margin:0 0 10px;text-wrap:balance}
 #cuenta{margin:0 0 18px}
-#filtros{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+#filtros{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
 #filtros button{display:flex;align-items:center;gap:8px;min-height:36px;padding:4px 12px 4px 8px;border:0;border-radius:18px;background:var(--mar2);color:var(--tierra);white-space:nowrap}
 #filtros button:hover{background:#083f42}
 #filtros button[aria-pressed=true]{background:var(--tierra);color:var(--tinta)}
 #filtros i{width:16px;height:16px;border-radius:50%;border:2px solid #fff;flex:none}
+#pendientes p{margin:14px 0 6px;font-size:13px}
+#proximos{display:flex;flex-wrap:wrap;gap:5px 12px}
+#proximos span{display:flex;align-items:center;gap:6px;font-size:13px;opacity:.75}
+#proximos i{width:12px;height:12px;border-radius:50%;border:1.5px solid #fff;flex:none}
 #filtros small{font-size:13px;opacity:.8;font-variant-numeric:tabular-nums}
 
 #zoom{position:fixed;right:20px;bottom:24px;display:flex;flex-direction:column;gap:6px}
@@ -38,10 +42,11 @@ h1{font:700 37px/1 "Sansita Swashed",Georgia,serif;margin:0 0 10px;text-wrap:bal
 
 #tarjeta{position:fixed;z-index:5;width:340px;background:var(--tierra);border-radius:12px;overflow:hidden;box-shadow:0 10px 30px #06292b80}
 #tarjeta.previa{pointer-events:none}
-#tarjeta.previa #cerrar,#tarjeta.previa #enlace,#tarjeta.previa #versiones{display:none}
+#tarjeta.previa #cerrar,#tarjeta.previa #enlaces,#tarjeta.previa #escuchar,#tarjeta.previa #versiones{display:none}
 #video{aspect-ratio:16/9;background:#17282a center/cover no-repeat}
 #video iframe{width:100%;height:100%;border:0;display:block}
-#datos{padding:12px 16px 14px}
+#datos{position:relative;padding:12px 16px 14px}
+#tarjeta:not(.previa) h2,#tarjeta:not(.previa) #artista{padding-right:44px}
 #datos h2{font-size:19px;line-height:1.2;font-weight:750;margin:0 0 2px;overflow-wrap:anywhere}
 #datos p{margin:0}
 #lugar{color:#5b5a45;font-size:14px}
@@ -49,8 +54,11 @@ h1{font:700 37px/1 "Sansita Swashed",Georgia,serif;margin:0 0 10px;text-wrap:bal
 #versiones:empty{display:none}
 #versiones button{min-height:34px;padding:4px 12px;border:1px solid #bfae84;border-radius:17px;background:none}
 #versiones button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:var(--tierra)}
-#enlace{display:inline-block;margin-top:10px;color:#0b5054;font-weight:650}
-#cerrar{position:absolute;right:10px;bottom:10px;width:40px;height:40px;border:0;border-radius:50%;background:#ecdcb4;font-size:22px;line-height:1}
+#datos #escuchar{margin-top:12px;font-size:14px;color:#5b5a45}
+#enlaces{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+#enlaces a{display:flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:18px;background:var(--mar2);color:var(--tierra);font-size:14px;font-weight:600;text-decoration:none}
+#enlaces a:hover{background:var(--tinta)}
+#cerrar{position:absolute;right:10px;top:10px;width:40px;height:40px;border:0;border-radius:50%;background:#ecdcb4;font-size:22px;line-height:1}
 
 @media (max-width:760px){
   #panel{left:0;right:0;top:0;width:auto;padding:14px 0 0;border-radius:0}
@@ -58,6 +66,10 @@ h1{font:700 37px/1 "Sansita Swashed",Georgia,serif;margin:0 0 10px;text-wrap:bal
   #cuenta{margin:0 16px 10px;font-size:14px}
   #filtros{flex-direction:row;overflow-x:auto;padding:2px 16px 8px;scrollbar-width:none}
   #filtros button{min-height:40px;flex:none}
+  #pendientes{display:flex;align-items:center;gap:12px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}
+  #pendientes p{margin:0;white-space:nowrap}
+  #proximos{flex-wrap:nowrap}
+  #proximos span{white-space:nowrap}
   #tarjeta{left:10px!important;right:10px;top:auto!important;bottom:calc(10px + env(safe-area-inset-bottom));width:auto}
   #zoom{right:12px;bottom:18px}
 }

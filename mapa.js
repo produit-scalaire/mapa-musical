@@ -191,14 +191,22 @@
   // ---------- Filtros ----------
   const filtros = document.getElementById("filtros");
   const opciones = [[null, { nombre: "Todos", color: "#fff3d9" }], ...Object.entries(GENEROS)];
+  const proximos = document.getElementById("proximos");
   for (const [id, g] of opciones) {
     const n = id ? canciones.filter(c => c.genero === id).length : canciones.length;
+    if (!n) {
+      const s = document.createElement("span");
+      s.innerHTML = `<i style="background:${g.color}"></i>${g.nombre}`;
+      proximos.append(s);
+      continue;
+    }
     const b = document.createElement("button");
     b.innerHTML = `<i style="background:${g.color}"></i>${g.nombre} <small>${n}</small>`;
     b.onclick = () => { filtro = filtro === id ? null : id; cerrar(); filtrar(); };
     b.dataset.id = id ?? "";
     filtros.append(b);
   }
+  document.getElementById("pendientes").hidden = !proximos.children.length;
   function filtrar() {
     cache.clear(); crearPuntos(); pintar();
     const v = visibles(), a = new Set(v.map(c => c.lugar)).size;
@@ -220,7 +228,24 @@
     f.allowFullscreen = true;
     f.title = "Video de YouTube";
     video.replaceChildren(f);
-    document.getElementById("enlace").href = `https://www.youtube.com/watch?v=${id}`;
+    ponerEnlaces(actual, id);
+  }
+  // Enlace directo si está en datos/enlaces.js; si no, la búsqueda de esa plataforma.
+  function ponerEnlaces(c, id) {
+    const e = window.ENLACES?.[c.videos[0]] ?? {};
+    const q = encodeURIComponent(`${c.titulo.replace(/\(.*?\)/g, "").trim()} ${c.artista}`);
+    const sitios = [
+      ["YouTube", `https://www.youtube.com/watch?v=${id}`],
+      ["YouTube Music", `https://music.youtube.com/watch?v=${id}`],
+      ["Spotify", e.spotify ? `https://open.spotify.com/track/${e.spotify}` : `https://open.spotify.com/search/${q}`],
+      ["Apple Music", e.apple ? `https://music.apple.com/co/album/${e.apple}` : `https://music.apple.com/co/search?term=${q}`],
+      ["Deezer", e.deezer ? `https://www.deezer.com/track/${e.deezer}` : `https://www.deezer.com/search/${q}`]
+    ];
+    document.getElementById("enlaces").replaceChildren(...sitios.map(([nombre, url]) => {
+      const a = document.createElement("a");
+      a.textContent = nombre; a.href = url; a.target = "_blank"; a.rel = "noopener";
+      return a;
+    }));
   }
   function mostrar(c) {
     const l = LUGARES[c.lugar];

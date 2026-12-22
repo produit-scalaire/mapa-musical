@@ -4,6 +4,8 @@ Mapa de América Latina y España con canciones ubicadas en el lugar de origen d
 
 - **Sumar canciones:** agrega una línea en `datos/canciones.js`. El formato está explicado al inicio del archivo.
 - **Cambiar la favorita de un artista:** intercambia su línea en `CANCIONES` con la que quieras de `OTRAS`, en el mismo archivo.
+- **Enlaces a Spotify, Apple Music y Deezer:** están en `datos/enlaces.js`. Si una canción no tiene enlace, su botón abre la búsqueda de esa plataforma.
+- **Géneros:** se definen en `datos/canciones.js`. Los que no tienen canciones salen atenuados.
 - **Publicar:** en GitHub, Settings → Pages → Deploy from a branch → `main`, carpeta `/ (root)`.
 - **Probar en tu computador:** `npx http-server .` y abre la dirección que indique. Si abres `index.html` con doble clic, YouTube no reproduce los videos.
 

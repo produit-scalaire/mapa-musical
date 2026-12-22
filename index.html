@@ -15,6 +15,10 @@
   <h1>Mapa musical de la lengua española</h1>
   <p id="cuenta" aria-live="polite"></p>
   <div id="filtros" role="group" aria-label="Filtrar por género"></div>
+  <div id="pendientes">
+    <p>Todavía sin canciones</p>
+    <div id="proximos"></div>
+  </div>
 </header>
 <div id="zoom">
   <button data-z="2" aria-label="Acercar">+</button>
@@ -23,19 +27,21 @@
 </div>
 <section id="tarjeta" aria-label="Preview de la canción" hidden>
   <div id="video"></div>
-  <button id="cerrar" aria-label="Cerrar">×</button>
   <div id="datos">
+    <button id="cerrar" aria-label="Cerrar">×</button>
     <h2></h2>
     <p id="artista"></p>
     <p id="lugar"></p>
     <div id="versiones"></div>
-    <a id="enlace" target="_blank" rel="noopener">Abrir en YouTube</a>
+    <p id="escuchar">Abrir en</p>
+    <div id="enlaces" role="group" aria-labelledby="escuchar"></div>
   </div>
 </section>
 <script src="lib/d3.min.js"></script>
 <script src="lib/topojson-client.min.js"></script>
 <script src="datos/mapa.js"></script>
 <script src="datos/canciones.js"></script>
+<script src="datos/enlaces.js"></script>
 <script src="mapa.js"></script>
 </body>
 </html>

@@ -13,7 +13,19 @@ window.GENEROS = {
   rock:     { nombre: "Rock",                  color: "#23262f" },
   pop:      { nombre: "Pop",                   color: "#1f7fe0" },
   balada:   { nombre: "Balada y bolero",       color: "#8a5a34" },
-  cantautor:{ nombre: "Cantautor y alternativo", color: "#2b9348" }
+  cantautor:{ nombre: "Cantautor y alternativo", color: "#2b9348" },
+  // Estos aparecen atenuados mientras no tengan canciones.
+  cumbia: { nombre: "Cumbia", color: "#ffdd00" },
+  vallenato: { nombre: "Vallenato", color: "#6ccf1e" },
+  ranchera: { nombre: "Ranchera", color: "#770055" },
+  corrido: { nombre: "Corrido", color: "#a88ca8" },
+  tango: { nombre: "Tango", color: "#1512a0" },
+  huayno: { nombre: "Huayno", color: "#ffb0fa" },
+  chacarera: { nombre: "Chacarera y zamba", color: "#22cdf5" },
+  joropo: { nombre: "Joropo", color: "#7dfac0" },
+  flamenco: { nombre: "Flamenco", color: "#a9bcff" },
+  reggae: { nombre: "Reggae y ska", color: "#0a5a12" },
+  electronica: { nombre: "Electrónica", color: "#d61cff" }
 };
 
 // isla: "espana" o "bronx" dibuja el lugar en su recuadro aparte, fuera del continente.
