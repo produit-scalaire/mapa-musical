@@ -80,7 +80,7 @@
   // Cada canción es un círculo que se queda lo más cerca posible de su ciudad sin
   // tapar a otras. Se calcula por niveles de zoom y se interpola entre ellos.
   const PASO = .25, ZMAX = 100;
-  const radio = k => (movil() ? 6 : 7) + 19 * Math.min(1, Math.max(0, Math.log2(k) / 3.2));
+  const radio = k => (movil() ? 7 : 9) + 17 * Math.min(1, Math.max(0, Math.log2(k) / 3.2));
   function nivel(n) {
     if (cache.has(n)) return cache.get(n);
     const k = 2 ** (n * PASO), r = radio(k), porLugar = {};

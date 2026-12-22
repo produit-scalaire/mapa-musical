@@ -3,6 +3,7 @@
 Mapa de América Latina con canciones ubicadas en el lugar de origen de sus artistas. Es una página estática, sin compilación.
 
 - **Sumar canciones:** agrega una línea en `datos/canciones.js`. El formato está explicado al inicio del archivo.
+- **Cambiar la favorita de un artista:** intercambia su línea en `CANCIONES` con la que quieras de `OTRAS`, en el mismo archivo.
 - **Publicar:** en GitHub, Settings → Pages → Deploy from a branch → `main`, carpeta `/ (root)`.
 - **Probar en tu computador:** `npx http-server .` y abre la dirección que indique. Si abres `index.html` con doble clic, YouTube no reproduce los videos.
 
