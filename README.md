@@ -1,0 +1,9 @@
+# Mapa musical
+
+Mapa de América Latina con canciones ubicadas en el lugar de origen de sus artistas. Es una página estática, sin compilación.
+
+- **Sumar canciones:** agrega una línea en `datos/canciones.js`. El formato está explicado al inicio del archivo.
+- **Publicar:** en GitHub, Settings → Pages → Deploy from a branch → `main`, carpeta `/ (root)`.
+- **Probar en tu computador:** `npx http-server .` y abre la dirección que indique. Si abres `index.html` con doble clic, YouTube no reproduce los videos.
+
+Contornos: Natural Earth. Librerías: D3 y topojson-client. Tipografías: Sansita Swashed y Archivo (Omnibus-Type, licencia OFL).

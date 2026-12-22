@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Mapa musical de América Latina</title>
+<meta name="description" content="Canciones latinoamericanas ubicadas en el lugar donde nacieron sus artistas.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23e0267d'/><circle cx='16' cy='16' r='5' fill='%23fff3d9'/></svg>">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<svg id="mapa" role="group" aria-label="Mapa de canciones"></svg>
+<header id="panel">
+  <h1>Mapa musical</h1>
+  <p id="cuenta" aria-live="polite"></p>
+  <div id="filtros" role="group" aria-label="Filtrar por género"></div>
+</header>
+<div id="zoom">
+  <button data-z="2" aria-label="Acercar">+</button>
+  <button data-z="0.5" aria-label="Alejar">−</button>
+  <button data-z="0" aria-label="Ver todo el mapa">Todo</button>
+</div>
+<section id="tarjeta" aria-label="Preview de la canción" hidden>
+  <div id="video"></div>
+  <button id="cerrar" aria-label="Cerrar">×</button>
+  <div id="datos">
+    <h2></h2>
+    <p id="artista"></p>
+    <p id="lugar"></p>
+    <div id="versiones"></div>
+    <a id="enlace" target="_blank" rel="noopener">Abrir en YouTube</a>
+  </div>
+</section>
+<script src="lib/d3.min.js"></script>
+<script src="lib/topojson-client.min.js"></script>
+<script src="datos/mapa.js"></script>
+<script src="datos/canciones.js"></script>
+<script src="mapa.js"></script>
+</body>
+</html>
