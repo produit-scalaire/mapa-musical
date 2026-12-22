@@ -16,7 +16,7 @@
   defs.append("clipPath").attr("id", "disco").attr("clipPathUnits", "objectBoundingBox")
     .append("circle").attr("cx", .5).attr("cy", .5).attr("r", .5);
 
-  let filtro = null, T = d3.zoomIdentity, islas = [], cache = new Map(), ancho, alto;
+  let filtro = null, T = d3.zoomIdentity, cache = new Map(), ancho, alto;
   const visibles = () => canciones.filter(c => !filtro || c.genero === filtro);
 
   // ---------- Geografía ----------
@@ -38,7 +38,7 @@
     gMapa.append("g").selectAll("path").data(paises.filter(p => p !== espana)).join("path")
       .attr("class", d => d.properties.t === "l" ? "pais" : "vecino").attr("d", camino);
 
-    // España, convertida en isla
+    // España, dibujada aparte al lado del Caribe
     const b = caminoEsp.bounds(espana), ge = gMapa.append("g");
     olas(ge, [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2], (b[1][0] - b[0][0]) / 2 + 16 * u, u);
     ge.append("path").attr("class", "playa").attr("d", caminoEsp(espana)).attr("stroke-width", 13 * u);
@@ -46,7 +46,7 @@
     palmera(ge, proyEsp([-7.6, 40.6]), u * 1.15, -1);
     palmera(ge, proyEsp([-0.6, 38.2]), u * .95, 1);
 
-    // El Bronx, islote
+    // El Bronx, dibujado aparte
     const gb = gMapa.append("g"), R = 24 * u;
     olas(gb, pBx, R + 12 * u, u);
     gb.append("ellipse").attr("class", "playa").attr("cx", pBx[0]).attr("cy", pBx[1]).attr("rx", R * 1.5).attr("ry", R);
@@ -55,10 +55,6 @@
       .attr("transform", `translate(${pBx[0] - R * .5},${pBx[1] - R * .45}) scale(${u})`)
       .attr("d", "M0 0v-12h6v-7h5v-5h1v5h4v9h6v-5h5V0z");
 
-    islas = [
-      { p: [(b[0][0] + b[1][0]) / 2, b[0][1] - 12 * u], t: "Isla de España", dy: -6 },
-      { p: [pBx[0], pBx[1] - R - 20 * u], t: "Islote del Bronx", dy: -4 }
-    ];
     cache.clear();
     zoom.extent([[0, 0], [ancho, alto]]).translateExtent([[-ancho * .3, -alto * .3], [ancho * 1.3, alto * 1.3]]);
   }
@@ -143,14 +139,12 @@
     // Nombres: solo los que caben sin tapar puntos ni otros nombres
     const nombres = [], choca = b => cajas.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
     for (const s of [...sitios.values()].sort((a, b) => b.n - a.n)) {
-      if (!s.t) continue;              // el islote ya lleva su nombre
+      if (!s.t) continue;              // El Bronx va sin rótulo; su nombre sale en la tarjeta
       const x = s.x / s.n, y = s.y + 15, w = s.t.length * 3.6 + 3, b = [x - w, y - 11, x + w, y + 3];
       if (!choca(b)) { cajas.push(b); nombres.push({ x, y, t: s.t }); }
     }
     gTextos.selectAll("text.ciudad").data(nombres, d => d.t).join("text").attr("class", "ciudad")
       .attr("x", d => d.x).attr("y", d => d.y).text(d => d.t);
-    gTextos.selectAll("text.isla").data(islas).join("text").attr("class", "isla")
-      .attr("x", d => T.applyX(d.p[0])).attr("y", d => T.applyY(d.p[1]) + d.dy).text(d => d.t);
     if (actual && !tarjeta.hidden) ubicar(actual);
   }
 

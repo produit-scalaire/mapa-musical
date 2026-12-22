@@ -15,9 +15,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ola{fill:none;stroke:#7fb9b6;stroke-linecap:round}
 .adorno{pointer-events:none}
 .guia{stroke:var(--tinta);stroke-width:1;opacity:.35}
-.ciudad,.isla{font-family:Archivo,sans-serif;text-anchor:middle;paint-order:stroke;stroke-linejoin:round;pointer-events:none}
+.ciudad{font-family:Archivo,sans-serif;text-anchor:middle;paint-order:stroke;stroke-linejoin:round;pointer-events:none}
 .ciudad{font-size:12.5px;font-weight:650;fill:var(--tinta);stroke:var(--tierra);stroke-width:4px}
-.isla{font-size:13px;font-weight:600;fill:var(--tierra);stroke:var(--mar);stroke-width:4px}
 .punto{cursor:pointer;outline:none}
 .punto .aro{stroke:#fff;stroke-width:1.5}
 .punto:hover .aro,.punto.activo .aro{stroke:var(--tinta);stroke-width:3}

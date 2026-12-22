@@ -16,7 +16,7 @@ window.GENEROS = {
   cantautor:{ nombre: "Cantautor y alternativo", color: "#2b9348" }
 };
 
-// isla: "espana" o "bronx" dibuja el lugar en su islita y no en el continente.
+// isla: "espana" o "bronx" dibuja el lugar en su recuadro aparte, fuera del continente.
 window.LUGARES = {
   rio:          { ciudad: "Río de Janeiro", pais: "Brasil", lon: -43.20, lat: -22.91 },
   vegabaja:     { ciudad: "Vega Baja", pais: "Puerto Rico", lon: -66.39, lat: 18.44 },
