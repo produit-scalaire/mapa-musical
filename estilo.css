@@ -22,11 +22,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .punto:hover .aro,.punto.activo .aro{stroke:var(--tinta);stroke-width:3}
 .punto:focus-visible .aro{stroke:var(--arena);stroke-width:4}
 
-#panel{position:fixed;left:12px;top:12px;width:258px;padding:14px 16px 16px;border-radius:14px;max-height:calc(100% - 24px);overflow-y:auto;scrollbar-width:thin;background:var(--mar);color:var(--tierra)}
-h1{font:700 37px/1 "Sansita Swashed",Georgia,serif;margin:0 0 10px;text-wrap:balance}
+#panel{position:fixed;left:12px;top:12px;width:330px;padding:14px 16px 16px;border-radius:14px;max-height:calc(100% - 24px);overflow-y:auto;scrollbar-width:thin;background:var(--mar);color:var(--tierra)}
+h1{font:700 34px/1.02 "Sansita Swashed",Georgia,serif;margin:0 0 10px;text-wrap:balance}
 #cuenta{margin:0 0 18px}
-#filtros{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
-#filtros button{display:flex;align-items:center;gap:8px;min-height:36px;padding:4px 12px 4px 8px;border:0;border-radius:18px;background:var(--mar2);color:var(--tierra);white-space:nowrap}
+#filtros{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+#filtros button{display:flex;align-items:center;gap:8px;min-height:34px;padding:4px 11px 4px 8px;border:0;border-radius:18px;background:var(--mar2);color:var(--tierra);white-space:nowrap}
 #filtros button:hover{background:#083f42}
 #filtros button[aria-pressed=true]{background:var(--tierra);color:var(--tinta)}
 #filtros i{width:16px;height:16px;border-radius:50%;border:2px solid #fff;flex:none}
@@ -64,7 +64,7 @@ h1{font:700 37px/1 "Sansita Swashed",Georgia,serif;margin:0 0 10px;text-wrap:bal
   #panel{left:0;right:0;top:0;width:auto;padding:14px 0 0;border-radius:0}
   h1{font-size:27px;margin:0 16px 4px}
   #cuenta{margin:0 16px 10px;font-size:14px}
-  #filtros{flex-direction:row;overflow-x:auto;padding:2px 16px 8px;scrollbar-width:none}
+  #filtros{flex-wrap:nowrap;overflow-x:auto;padding:2px 16px 8px;scrollbar-width:none}
   #filtros button{min-height:40px;flex:none}
   #pendientes{display:flex;align-items:center;gap:12px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}
   #pendientes p{margin:0;white-space:nowrap}
@@ -74,6 +74,5 @@ h1{font:700 37px/1 "Sansita Swashed",Georgia,serif;margin:0 0 10px;text-wrap:bal
   #zoom{right:12px;bottom:18px}
 }
 @media (max-height:620px) and (min-width:761px){
-  #panel{width:340px} h1{font-size:28px}
-  #filtros{flex-direction:row;flex-wrap:wrap;width:300px}
+  h1{font-size:28px}
 }

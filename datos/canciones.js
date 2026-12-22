@@ -3,7 +3,8 @@
 // intercambia las dos líneas. Para sumar una canción nueva, agrega una línea en CANCIONES.
 //   [título, artista, lugar, género, [ids de YouTube]]
 // Si una canción tiene varias versiones, pon todos los ids: comparten un solo punto.
-// El lugar es donde se formó el grupo, o la ciudad de origen del solista.
+// El lugar es donde se formó el grupo, o la ciudad de origen del solista que canta
+// (no la del productor ni la del invitado).
 
 window.GENEROS = {
   urbano:   { nombre: "Reguetón y urbano",     color: "#e0267d" },
@@ -12,7 +13,7 @@ window.GENEROS = {
   bachata:  { nombre: "Bachata y merengue",    color: "#f08a00" },
   rock:     { nombre: "Rock",                  color: "#23262f" },
   pop:      { nombre: "Pop",                   color: "#1f7fe0" },
-  balada:   { nombre: "Balada y bolero",       color: "#8a5a34" },
+  balada:   { nombre: "Balada",       color: "#8a5a34" },
   cantautor:{ nombre: "Cantautor y alternativo", color: "#2b9348" },
   // Estos aparecen atenuados mientras no tengan canciones.
   cumbia: { nombre: "Cumbia", color: "#ffdd00" },
@@ -25,10 +26,17 @@ window.GENEROS = {
   joropo: { nombre: "Joropo", color: "#7dfac0" },
   flamenco: { nombre: "Flamenco", color: "#a9bcff" },
   reggae: { nombre: "Reggae y ska", color: "#0a5a12" },
-  electronica: { nombre: "Electrónica", color: "#d61cff" }
+  electronica: { nombre: "Electrónica", color: "#d61cff" },
+  // Con tantos géneros el color no basta: "centro" les pone un punto blanco en medio.
+  bolero: { nombre: "Bolero", color: "#ff66dd", centro: true },
+  carranga: { nombre: "Carranga", color: "#aabb88", centro: true },
+  porro: { nombre: "Porro", color: "#e6a15c", centro: true },
+  champeta: { nombre: "Champeta", color: "#99ff00", centro: true },
+  currulao: { nombre: "Currulao", color: "#0033ff", centro: true },
+  bambuco: { nombre: "Bambuco", color: "#9977ff", centro: true }
 };
 
-// isla: "espana" o "bronx" dibuja el lugar en su recuadro aparte, fuera del continente.
+// isla: "espana", "canarias" o "bronx" dibuja el lugar en su recuadro aparte, fuera del continente.
 window.LUGARES = {
   rio:          { ciudad: "Río de Janeiro", pais: "Brasil", lon: -43.20, lat: -22.91 },
   vegabaja:     { ciudad: "Vega Baja", pais: "Puerto Rico", lon: -66.39, lat: 18.44 },
@@ -44,6 +52,9 @@ window.LUGARES = {
   tijuana:      { ciudad: "Tijuana", pais: "México", lon: -117.04, lat: 32.51 },
   mexicali:     { ciudad: "Mexicali", pais: "México", lon: -115.47, lat: 32.62 },
   cdmx:         { ciudad: "Ciudad de México", pais: "México", lon: -99.13, lat: 19.43 },
+  huentitan:    { ciudad: "Huentitán el Alto", pais: "México", lon: -103.31, lat: 20.74 },
+  zapopan:      { ciudad: "Zapopan", pais: "México", lon: -103.39, lat: 20.72 },
+  mocorito:     { ciudad: "Rosa Morada, Mocorito", pais: "México", lon: -107.77, lat: 25.40 },
   naucalpan:    { ciudad: "Ciudad Satélite", pais: "México", lon: -99.23, lat: 19.51 },
   cholula:      { ciudad: "Cholula", pais: "México", lon: -98.30, lat: 19.06 },
   jocotenango:  { ciudad: "Jocotenango", pais: "Guatemala", lon: -90.74, lat: 14.58 },
@@ -54,10 +65,11 @@ window.LUGARES = {
   cartagena:    { ciudad: "Cartagena", pais: "Colombia", lon: -75.51, lat: 10.39 },
   medellin:     { ciudad: "Medellín", pais: "Colombia", lon: -75.57, lat: 6.25 },
   cali:         { ciudad: "Cali", pais: "Colombia", lon: -76.53, lat: 3.45 },
+  talaigua:     { ciudad: "Talaigua Nuevo", pais: "Colombia", lon: -74.57, lat: 9.30 },
+  lajunta:      { ciudad: "La Junta", pais: "Colombia", lon: -73.08, lat: 10.72 },
   bogota:       { ciudad: "Bogotá", pais: "Colombia", lon: -74.07, lat: 4.71 },
   caracas:      { ciudad: "Caracas", pais: "Venezuela", lon: -66.90, lat: 10.49 },
   buenosaires:  { ciudad: "Buenos Aires", pais: "Argentina", lon: -58.40, lat: -34.61 },
-  ramosmejia:   { ciudad: "Ramos Mejía", pais: "Argentina", lon: -58.56, lat: -34.65 },
   moron:        { ciudad: "Morón", pais: "Argentina", lon: -58.62, lat: -34.65 },
   mendoza:      { ciudad: "Mendoza", pais: "Argentina", lon: -68.84, lat: -32.89 },
   santiago:     { ciudad: "Santiago", pais: "Chile", lon: -70.65, lat: -33.45 },
@@ -65,6 +77,7 @@ window.LUGARES = {
   montevideo:   { ciudad: "Montevideo", pais: "Uruguay", lon: -56.16, lat: -34.90 },
   madrid:       { ciudad: "Madrid", pais: "España", lon: -3.70, lat: 40.42, isla: "espana" },
   barcelona:    { ciudad: "Barcelona", pais: "España", lon: 2.17, lat: 41.39, isla: "espana" },
+  laspalmas:    { ciudad: "Las Palmas", pais: "España", lon: -15.43, lat: 28.12, isla: "canarias" },
   cordoba:      { ciudad: "Córdoba", pais: "España", lon: -4.78, lat: 37.89, isla: "espana" },
   doshermanas:  { ciudad: "Dos Hermanas", pais: "España", lon: -5.92, lat: 37.28, isla: "espana" },
   vitoria:      { ciudad: "Vitoria", pais: "España", lon: -2.67, lat: 42.85, isla: "espana" },
@@ -90,6 +103,9 @@ window.CANCIONES = [
   ["Limón y sal", "Julieta Venegas", "tijuana", "pop", ["fopSgMkWEUk"]],
   ["Yo quisiera", "Reik", "mexicali", "pop", ["QZKrLIoMyxY"]],
   ["Hasta la raíz", "Natalia Lafourcade", "cdmx", "cantautor", ["IKmPci5VXz0"]],
+  ["Volver, volver", "Vicente Fernández", "huentitan", "ranchera", ["ugNQ5uIN09Q"]],
+  ["Ella baila sola", "Peso Pluma y Eslabon Armado", "zapopan", "corrido", ["lZiaYpD9ZrI"]],
+  ["Jefe de jefes", "Los Tigres del Norte", "mocorito", "corrido", ["tKQwOuTiY-A"]],
   ["Eres", "Café Tacvba", "naucalpan", "rock", ["98Akpf1ph2o"]],
   ["Chachachá", "Jósean Log", "cholula", "cantautor", ["sDMxQF18yvA"]],
   ["El problema", "Ricardo Arjona", "jocotenango", "balada", ["h98e0rJnWGk"]],
@@ -98,12 +114,15 @@ window.CANCIONES = [
   ["La vida es un carnaval", "Celia Cruz", "habana", "salsa", ["AFYJ5axf02o"]],
   ["Waka Waka (Esto es África)", "Shakira", "barranquilla", "pop", ["dzsuE5ugxf4"]],
   ["Rebelión", "Joe Arroyo y La Verdad", "cartagena", "salsa", ["oWBf9hfW_4Y"]],
+  ["Prende la vela", "Totó la Momposina", "talaigua", "cumbia", ["LPd_ry0zaKk"]],
+  ["Sin medir distancias", "Diomedes Díaz", "lajunta", "vallenato", ["lAITJiV8xbQ"]],
+  ["Nunca niegues que te amo", "Los Inquietos del Vallenato", "medellin", "vallenato", ["vNR-vEvj7_0"]],
   ["Vestido de cristal", "Kraken", "medellin", "rock", ["_TsAzJD58Yo", "I4YtarQbE7U"]],
   ["El preso", "Fruko y sus Tesos", "medellin", "salsa", ["FN5oLBXiNvM"]],
   ["Mi gente", "J Balvin, Willy William y Beyoncé", "medellin", "urbano", ["00v5Eiz1C5o"]],
   ["Si antes te hubiera conocido", "Karol G", "medellin", "bachata", ["QCZZwZQ4qNs"]],
   ["A Dios le pido", "Juanes", "medellin", "rock", ["kMIaYXxLnUA"]],
-  ["Sabor a mí", "Monsieur Periné", "bogota", "balada", ["1KZ9osr-a8I", "JWfIg5QkWe8"]],
+  ["Sabor a mí", "Monsieur Periné", "bogota", "bolero", ["1KZ9osr-a8I", "JWfIg5QkWe8"]],
   ["Cali pachanguero", "Grupo Niche", "bogota", "salsa", ["7KxkMLAZlzw", "UwOdI15MKSA"]],
   ["Me rehúso", "Danny Ocean", "caracas", "urbano", ["aDCcLQto5BM"]],
   ["Llorarás", "Oscar D'León", "caracas", "salsa", ["41DPpQy8_QE"]],
@@ -112,13 +131,13 @@ window.CANCIONES = [
   ["Mil horas", "Los Abuelos de la Nada", "buenosaires", "rock", ["CUdw-urZ3zg"]],
   ["Don", "Miranda!", "buenosaires", "pop", ["eap0G9ldKc0"]],
   ["Olvídame y pega la vuelta", "Pimpinela", "buenosaires", "balada", ["uLvvtQnQw8s"]],
-  ["Music Sessions #53", "Bizarrap y Shakira", "ramosmejia", "urbano", ["CocEMWdc7Ck"]],
   ["Niño", "Milo J", "moron", "fusion", ["Lg2UXs9SDx4"]],
   ["Lamento boliviano", "Los Enanitos Verdes", "mendoza", "rock", ["BRuHGchMrD8"]],
   ["Tren al sur", "Los Prisioneros", "santiago", "rock", ["eDipH-myZWE"]],
   ["Tu falta de querer", "Mon Laferte", "vina", "cantautor", ["WT-VE9OyAJk"]],
   ["Ya no sé qué hacer conmigo", "El Cuarteto de Nos", "montevideo", "rock", ["y9LlnLTH87U"]],
   ["Tinta y tiempo", "Jorge Drexler", "montevideo", "cantautor", ["rB7q0nr9VTU"]],
+  ["Quédate (Music Sessions #52)", "Quevedo y Bizarrap", "laspalmas", "urbano", ["A_g3lMcWVy0"]],
   ["Fiesta pagana 2.0", "Mägo de Oz", "madrid", "rock", ["xvVLWSsKjkI"]],
   ["Corazón partío", "Alejandro Sanz", "madrid", "pop", ["ZMUqIoDtSwc"]],
   ["Lobo-hombre en París", "La Unión", "madrid", "pop", ["sl4GO6pgRas", "xlNArSsLpYE"]],
@@ -136,7 +155,7 @@ window.CANCIONES = [
 // Guardadas, no se muestran en el mapa.
 window.OTRAS = [
   ["DtMF", "Bad Bunny", "vegabaja", "urbano", ["v9T_MGfzq7I"]],
-  ["Turista", "Bad Bunny", "vegabaja", "balada", ["H7-7TXXnw8I"]],
+  ["Turista", "Bad Bunny", "vegabaja", "bolero", ["H7-7TXXnw8I"]],
   ["La noche de anoche", "Bad Bunny y Rosalía", "vegabaja", "urbano", ["f5omY8jVrSM"]],
   ["Ojos color sol", "Calle 13 y Silvio Rodríguez", "sanjuan", "fusion", ["1Nr_tqkMsJs"]],
   ["El aguante", "Calle 13", "sanjuan", "fusion", ["LUk73pUe9i4"]],
@@ -163,7 +182,7 @@ window.OTRAS = [
   ["Gotas de lluvia", "Grupo Niche", "bogota", "salsa", ["fEhnwoVjrgc"]],
   ["Te quiero igual", "Andrés Calamaro", "buenosaires", "rock", ["lBPr7Uio1Tc"]],
   ["En la ciudad de la furia", "Soda Stereo", "buenosaires", "rock", ["iICWs8NBiIc"]],
-  ["Music Sessions #52", "Bizarrap y Quevedo", "ramosmejia", "urbano", ["A_g3lMcWVy0"]],
+  ["Music Sessions #53", "Shakira y Bizarrap", "barranquilla", "urbano", ["CocEMWdc7Ck"]],
   ["Bajo de la piel", "Milo J", "moron", "fusion", ["9GCyD6HexgM"]],
   ["Solifican12", "Milo J", "moron", "fusion", ["7WBy2u9epeM"]],
   ["Tu cárcel", "Los Enanitos Verdes", "mendoza", "rock", ["BQAKKp6ziD0"]],

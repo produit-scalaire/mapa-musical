@@ -6,6 +6,7 @@
     ({ i, titulo, artista, lugar, genero, videos }));
   const paises = topojson.feature(MAPA, MAPA.objects.p).features;
   const espana = paises.find(p => p.properties.t === "e");
+  const canarias = paises.find(p => p.properties.t === "k");
 
   const svg = d3.select("#mapa");
   const gMapa = svg.append("g");
@@ -22,20 +23,21 @@
   // ---------- Geografía ----------
   function dibujarMapa() {
     ancho = innerWidth; alto = innerHeight;
-    const caja = movil() ? [[30, 150], [ancho - 16, alto - 40]] : [[270, 24], [ancho - 40, alto - 24]];
+    const caja = movil() ? [[30, 150], [ancho - 16, alto - 40]] : [[340, 24], [ancho - 40, alto - 24]];
     const proy = d3.geoAzimuthalEqualArea().rotate([72, 10]).fitExtent(caja, {
       type: "MultiPoint", coordinates: [[-117, 32.7], [-70, -55.5], [-34.8, -8], [-28, 18], [-56, 34]]
     });
     const s = proy.scale();
     const pEsp = proy([-39, 18]), pBx = proy([-57, 30.5]);
     const proyEsp = d3.geoAzimuthalEqualArea().rotate([3.2, -39.9]).scale(s * 1.75).translate(pEsp);
+    const proyCan = d3.geoAzimuthalEqualArea().rotate([15.7, -28.3]).scale(s * 1.75).translate(proyEsp([-10.2, 34.9]));
     const u = s / 600;                       // unidad para los adornos
     for (const l of Object.values(LUGARES))
-      l.p = l.isla === "espana" ? proyEsp([l.lon, l.lat]) : l.isla === "bronx" ? pBx : proy([l.lon, l.lat]);
+      l.p = l.isla === "espana" ? proyEsp([l.lon, l.lat]) : l.isla === "canarias" ? proyCan([l.lon, l.lat]) : l.isla === "bronx" ? pBx : proy([l.lon, l.lat]);
 
     gMapa.selectAll("*").remove();
     const camino = d3.geoPath(proy), caminoEsp = d3.geoPath(proyEsp);
-    gMapa.append("g").selectAll("path").data(paises.filter(p => p !== espana)).join("path")
+    gMapa.append("g").selectAll("path").data(paises.filter(p => p !== espana && p !== canarias)).join("path")
       .attr("class", d => d.properties.t === "l" ? "pais" : "vecino").attr("d", camino);
 
     // España, dibujada aparte al lado del Caribe
@@ -43,6 +45,9 @@
     olas(ge, [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2], (b[1][0] - b[0][0]) / 2 + 16 * u, u);
     ge.append("path").attr("class", "playa").attr("d", caminoEsp(espana)).attr("stroke-width", 13 * u);
     ge.append("path").attr("class", "pais").attr("d", caminoEsp(espana));
+    const caminoCan = d3.geoPath(proyCan)(canarias);
+    ge.append("path").attr("class", "playa").attr("d", caminoCan).attr("stroke-width", 7 * u);
+    ge.append("path").attr("class", "pais").attr("d", caminoCan);
     palmera(ge, proyEsp([-7.6, 40.6]), u * 1.15, -1);
     palmera(ge, proyEsp([-0.6, 38.2]), u * .95, 1);
 
@@ -107,6 +112,7 @@
       const g = en.append("g").attr("class", "punto").attr("tabindex", 0).attr("role", "button")
         .attr("aria-label", c => `${c.titulo}, ${c.artista}, ${LUGARES[c.lugar].ciudad}`);
       g.append("circle").attr("class", "aro").attr("fill", c => GENEROS[c.genero].color);
+      g.filter(c => GENEROS[c.genero].centro).append("circle").attr("class", "centro").attr("fill", "#fff").attr("pointer-events", "none");
       g.on("pointerenter", (e, c) => { if (e.pointerType === "mouse") previsualizar(c); })
         .on("pointerleave", (e) => { if (e.pointerType === "mouse") soltar(); })
         .on("click", (e, c) => fijar(c))
@@ -122,6 +128,7 @@
       const [x, y, ax, ay] = c.xy = posicion(c, k);
       const g = d3.select(this).attr("transform", `translate(${x},${y})`);
       g.select(".aro").attr("r", r);
+      g.select(".centro").attr("r", foto ? 0 : r * .36);
       const cerca = x > -40 && y > -40 && x < ancho + 40 && y < alto + 40;
       if (foto && cerca) {
         let im = g.select("image");
@@ -191,17 +198,18 @@
   // ---------- Filtros ----------
   const filtros = document.getElementById("filtros");
   const opciones = [[null, { nombre: "Todos", color: "#fff3d9" }], ...Object.entries(GENEROS)];
+  const fondo = g => g.centro ? `radial-gradient(circle, #fff 34%, ${g.color} 40%)` : g.color;
   const proximos = document.getElementById("proximos");
   for (const [id, g] of opciones) {
     const n = id ? canciones.filter(c => c.genero === id).length : canciones.length;
     if (!n) {
       const s = document.createElement("span");
-      s.innerHTML = `<i style="background:${g.color}"></i>${g.nombre}`;
+      s.innerHTML = `<i style="background:${fondo(g)}"></i>${g.nombre}`;
       proximos.append(s);
       continue;
     }
     const b = document.createElement("button");
-    b.innerHTML = `<i style="background:${g.color}"></i>${g.nombre} <small>${n}</small>`;
+    b.innerHTML = `<i style="background:${fondo(g)}"></i>${g.nombre} <small>${n}</small>`;
     b.onclick = () => { filtro = filtro === id ? null : id; cerrar(); filtrar(); };
     b.dataset.id = id ?? "";
     filtros.append(b);

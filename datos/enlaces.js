@@ -42,7 +42,7 @@ window.ENLACES = {
   "CUdw-urZ3zg": { deezer: 1739435377 },
   "eap0G9ldKc0": { apple: "don/1043847381?i=1043847390", deezer: 109085614 },
   "uLvvtQnQw8s": { apple: "olv%C3%ADdame-y-pega-la-vuelta/472280527?i=472280709", deezer: 14840856 },
-  "CocEMWdc7Ck": { apple: "shakira-bzrp-music-sessions-vol-53-66/1660098816?i=1660098823", deezer: 2103405097 },
+  "A_g3lMcWVy0": { apple: "quevedo-bzrp-music-sessions-vol-52-66/1632746799?i=1632746802" },
   "Lg2UXs9SDx4": { apple: "ni%C3%B1o/1839970139?i=1839970142", deezer: 3567647211 },
   "BRuHGchMrD8": { apple: "lamento-boliviano/724898902?i=724899007", deezer: 3538068 },
   "eDipH-myZWE": { apple: "tren-al-sur/723798638?i=723798834", deezer: 3538899 },
@@ -60,5 +60,11 @@ window.ENLACES = {
   "QmhcdlvUIUY": { apple: "20-de-enero/280862182?i=280862228", deezer: 988828 },
   "k8mBAiP5Xos": { apple: "idilio/374542042?i=374542161", deezer: 6237251 },
   "yQd4xQBlBa0": { apple: "obsesi%C3%B3n/211280098?i=211280101", deezer: 64848628 },
-  "bdOXnTbyk0g": { apple: "darte-un-beso/701008306?i=701008894", deezer: 90269731 }
+  "bdOXnTbyk0g": { apple: "darte-un-beso/701008306?i=701008894", deezer: 90269731 },
+  "LPd_ry0zaKk": { apple: "prende-la-vela/6807170826?i=6807171120", deezer: 4257210111 },
+  "lAITJiV8xbQ": { apple: "sin-medir-distancias/316925931?i=316925941", deezer: 13320786 },
+  "vNR-vEvj7_0": { apple: "nunca-niegues-que-te-amo/1770449823?i=1770449831", deezer: 3026392071 },
+  "ugNQ5uIN09Q": { apple: "volver-volver/322077828?i=322077972", deezer: 13265363 },
+  "lZiaYpD9ZrI": { apple: "ella-baila-sola/1677446404?i=1677446410", deezer: 2193681047 },
+  "tKQwOuTiY-A": { apple: "jefe-de-jefes/1442962139?i=1442962140", deezer: 745589812 }
 };
