@@ -2,7 +2,8 @@
 // (Bad Bunny, Rosalía, Binomio de Oro, Milo J, Totó la Momposina, Jorge Drexler y Juanes tienen dos).
 // OTRAS guarda el resto de la playlist y no se muestra. Para cambiar una favorita,
 // intercambia las dos líneas. Para sumar una canción nueva, agrega una línea en CANCIONES.
-//   [título, artista, lugar, género, [ids de YouTube], año]
+//   [título, artista, lugar, género, [ids de YouTube], año, idioma]
+// El idioma solo se escribe si la canción no está en español ("Quechua", "Emberá chamí"...).
 // El año es el del primer lanzamiento de la canción con ese artista, no el del video.
 // Las de OTRAS no lo tienen: agrégalo al pasarlas a CANCIONES.
 // Si una canción tiene varias versiones, pon todos los ids: comparten un solo punto.
@@ -82,6 +83,8 @@ window.LUGARES = {
   bogota:       { ciudad: "Bogotá", pais: "Colombia", lon: -74.07, lat: 4.71 },
   santacruz:    { ciudad: "Santa Cruz de la Sierra", pais: "Bolivia", lon: -63.18, lat: -17.78 },
   milan:        { ciudad: "Milán", pais: "Italia", lon: 9.19, lat: 45.46, isla: "mundo", iso: "380" },
+  ayacucho:     { ciudad: "Ayacucho", pais: "Perú", lon: -74.22, lat: -13.16 },
+  valparaisoant:{ ciudad: "Valparaíso, Antioquia", pais: "Colombia", lon: -75.62, lat: 5.61 },
   guayaquil:    { ciudad: "Guayaquil", pais: "Ecuador", lon: -79.90, lat: -2.19 },
   caracas:      { ciudad: "Caracas", pais: "Venezuela", lon: -66.90, lat: 10.49 },
   buenosaires:  { ciudad: "Buenos Aires", pais: "Argentina", lon: -58.40, lat: -34.61 },
@@ -148,10 +151,12 @@ window.CANCIONES = [
   ["Volverte a ver", "Juanes", "medellin", "rock", ["ihE74nG8ioc"], 2004],
   ["A Dios le pido", "Juanes", "medellin", "rock", ["kMIaYXxLnUA"], 2002],
   ["La fuerza del amor", "Doctor Krápula", "bogota", "ska", ["HRFVs4tjAN4", "2B21oX066XU"], 2005],
+  ["Cóndor pasa", "Linaje Originarios", "valparaisoant", "fusion", ["8Q68wBc4naQ"], 2016, "Emberá chamí"],
   ["Un manual sin instrucciones", "V for Volume", "bogota", "rock", ["kQUba3LwqRA"], 2012],
   ["Sabor a mí", "Monsieur Periné", "bogota", "bolero", ["1KZ9osr-a8I", "JWfIg5QkWe8"], 2012],
   ["Cali pachanguero", "Grupo Niche", "bogota", "salsa", ["7KxkMLAZlzw", "UwOdI15MKSA"], 1984],
   ["Reminiscencias", "Julio Jaramillo", "guayaquil", "vals", ["0KzONZO-ppA"], 1968],
+  ["Corazón contento", "Uchpa", "ayacucho", "rock", ["PuGQSM-uZWQ"], 2000, "Quechua"],
   ["La bomba", "Azul Azul", "santacruz", "pop", ["tEVyDmcF7u0", "h_xgZtLjhPg"], 1998],
   ["Me rehúso", "Danny Ocean", "caracas", "urbano", ["aDCcLQto5BM"], 2016],
   ["Llorarás", "Oscar D'León", "caracas", "salsa", ["41DPpQy8_QE"], 1975],

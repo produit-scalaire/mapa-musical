@@ -21,10 +21,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ciudad{font-size:12.5px;font-weight:650;fill:var(--tinta);stroke:var(--tierra);stroke-width:4px}
 .punto{cursor:pointer;outline:none}
 .punto .aro{stroke:#fff;stroke-width:1.5}
+.cuentas{fill:none;stroke:var(--tinta);stroke-width:3.4;stroke-linecap:round;pointer-events:none}
 .punto:hover .aro,.punto.activo .aro{stroke:var(--tinta);stroke-width:3}
 .punto:focus-visible .aro{stroke:var(--arena);stroke-width:4}
 
-#panel{position:fixed;left:12px;top:12px;width:330px;padding:14px 16px 16px;border-radius:14px;max-height:calc(100% - 24px);overflow-y:auto;scrollbar-width:thin;background:var(--mar);color:var(--tierra)}
+#panel{position:fixed;left:12px;top:12px;width:330px;padding:14px 16px 16px;border-radius:14px;max-height:calc(100% - 24px);overflow:hidden auto;scrollbar-width:thin;background:var(--mar);color:var(--tierra)}
 h1{font:700 34px/1.02 "Sansita Swashed",Georgia,serif;margin:0 0 10px;text-wrap:balance}
 #cuenta{margin:0 0 12px}
 #anios{margin:0 0 14px}
@@ -40,6 +41,12 @@ h1{font:700 34px/1.02 "Sansita Swashed",Georgia,serif;margin:0 0 10px;text-wrap:
 #barra input::-moz-range-thumb{box-sizing:border-box;width:24px;height:24px;border:3px solid var(--mar);border-radius:50%;background:var(--tierra);cursor:grab;pointer-events:auto}
 #barra input:focus-visible::-webkit-slider-thumb{outline:3px solid var(--arena)}
 #barra input:focus-visible::-moz-range-thumb{outline:3px solid var(--arena)}
+#idiomas{display:flex;align-items:center;gap:2px;margin:0 0 14px;font-size:14px;white-space:nowrap}
+#idiomas span{margin-right:2px;font-size:15px}
+#idiomas button{display:flex;align-items:center;gap:6px;min-height:34px;padding:4px 9px;border:0;border-radius:8px;background:none;color:var(--tierra)}
+#idiomas button:hover{background:var(--mar2)}
+#idiomas button[aria-pressed=true]{background:var(--tierra);color:var(--tinta)}
+#idiomas i{width:14px;height:14px;border-radius:50%;border:3px dotted currentColor}
 #filtros{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
 #filtros button{display:flex;align-items:center;gap:8px;min-height:34px;padding:4px 11px 4px 8px;border:0;border-radius:18px;background:var(--mar2);color:var(--tierra);white-space:nowrap}
 #filtros button:hover{background:#083f42}
@@ -81,6 +88,9 @@ h1{font:700 34px/1.02 "Sansita Swashed",Georgia,serif;margin:0 0 10px;text-wrap:
   h1{font-size:27px;margin:0 16px 4px}
   #cuenta{margin:0 16px 4px;font-size:14px}
   #anios{position:relative;display:flex;align-items:center;gap:10px;margin:0 16px 6px;font-size:14px}
+  #idiomas{margin:0 16px 4px}
+  #idiomas span{font-size:14px}
+  #idiomas button{min-height:38px}
   #anios p{flex:none;width:126px;min-height:40px;white-space:nowrap}
   #reinicio{position:absolute;right:0;top:-34px;min-height:40px}
   #barra{flex:1;min-width:0;height:40px}

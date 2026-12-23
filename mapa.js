@@ -2,8 +2,8 @@
   const { MAPA, CANCIONES, LUGARES, GENEROS } = window;
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const movil = () => innerWidth <= 760;
-  const canciones = CANCIONES.map(([titulo, artista, lugar, genero, videos, anio], i) =>
-    ({ i, titulo, artista, lugar, genero, videos, anio }));
+  const canciones = CANCIONES.map(([titulo, artista, lugar, genero, videos, anio, idioma], i) =>
+    ({ i, titulo, artista, lugar, genero, videos, anio, idioma }));
   const paises = topojson.feature(MAPA, MAPA.objects.p).features;
   const mundo = topojson.feature(window.MUNDO, window.MUNDO.objects.p).features;
   const espana = paises.find(p => p.properties.t === "e");
@@ -23,12 +23,14 @@
   let rango = [...ANIOS];
   const todosLosAnios = () => rango[0] === ANIOS[0] && rango[1] === ANIOS[1];
   const enRango = c => todosLosAnios() || c.anio >= rango[0] && c.anio <= rango[1];
-  const visibles = () => canciones.filter(c => (!filtro || c.genero === filtro) && enRango(c));
+  let idioma = "";                           // "", "es" (español) o "ind" (lenguas indígenas)
+  const enIdioma = c => !idioma || (idioma === "ind") === !!c.idioma;
+  const visibles = () => canciones.filter(c => (!filtro || c.genero === filtro) && enRango(c) && enIdioma(c));
 
   // ---------- Geografía ----------
   function dibujarMapa() {
     ancho = innerWidth; alto = innerHeight;
-    const caja = movil() ? [[30, 196], [ancho - 16, alto - 40]] : [[340, 24], [ancho - 40, alto - 24]];
+    const caja = movil() ? [[30, document.getElementById("panel").offsetHeight + 32], [ancho - 16, alto - 40]] : [[340, 24], [ancho - 40, alto - 24]];
     const proy = d3.geoAzimuthalEqualArea().rotate([72, 10]).fitExtent(caja, {
       type: "MultiPoint", coordinates: [[-117, 32.7], [-70, -55.5], [-34.8, -8], [-28, 18], [-56, 34]]
     });
@@ -126,8 +128,9 @@
     guias = gGuias.selectAll("line").data(v, c => c.i).join("line").attr("class", "guia");
     puntos = gPuntos.selectAll("g.punto").data(v, c => c.i).join(en => {
       const g = en.append("g").attr("class", "punto").attr("tabindex", 0).attr("role", "button")
-        .attr("aria-label", c => `${c.titulo}, ${c.artista}, ${LUGARES[c.lugar].ciudad}`);
+        .attr("aria-label", c => `${c.titulo}, ${c.artista}, ${LUGARES[c.lugar].ciudad}${c.idioma ? `, en ${c.idioma.toLowerCase()}` : ""}`);
       g.append("circle").attr("class", "aro").attr("fill", c => GENEROS[c.genero].color);
+      g.filter(c => c.idioma).append("circle").attr("class", "cuentas");
       g.filter(c => GENEROS[c.genero].centro).append("circle").attr("class", "centro").attr("fill", "#fff").attr("pointer-events", "none");
       g.on("pointerenter", (e, c) => { if (e.pointerType === "mouse") previsualizar(c); })
         .on("pointerleave", (e) => { if (e.pointerType === "mouse") soltar(); })
@@ -144,6 +147,10 @@
       const [x, y, ax, ay] = c.xy = posicion(c, k);
       const g = d3.select(this).attr("transform", `translate(${x},${y})`);
       g.select(".aro").attr("r", r);
+      if (c.idioma) {                        // borde de cuentas, siempre un número entero de ellas
+        const R = r + 1, n = Math.round(2 * Math.PI * R / 5.2);
+        g.select(".cuentas").attr("r", R).attr("pathLength", n).attr("stroke-dasharray", "0 1");
+      }
       g.select(".centro").attr("r", foto ? 0 : r * .36);
       const cerca = x > -40 && y > -40 && x < ancho + 40 && y < alto + 40;
       if (foto && cerca) {
@@ -238,12 +245,17 @@
       `${v.length} ${v.length === 1 ? "canción" : "canciones"} de ${a} ${a === 1 ? "lugar" : "lugares"}` :
       "Ninguna canción con estos filtros";
     for (const b of filtros.children) {
-      const id = b.dataset.id, n = canciones.filter(c => (!id || c.genero === id) && enRango(c)).length;
+      const id = b.dataset.id, n = canciones.filter(c => (!id || c.genero === id) && enRango(c) && enIdioma(c)).length;
       b.setAttribute("aria-pressed", id === (filtro ?? ""));
       b.classList.toggle("vacio", !n);
       b.querySelector("small").textContent = n;
     }
   }
+
+  const idiomas = document.querySelectorAll("#idiomas button");
+  const marcarIdioma = () => idiomas.forEach(b => b.setAttribute("aria-pressed", b.dataset.idioma === idioma));
+  idiomas.forEach(b => b.onclick = () => { idioma = b.dataset.idioma; marcarIdioma(); cerrar(); filtrar(); });
+  marcarIdioma();
 
   // Rango de años: dos controles sobre la misma barra
   const desde = document.getElementById("desde"), hasta = document.getElementById("hasta");
@@ -305,7 +317,7 @@
     actual = c;
     tarjeta.querySelector("h2").textContent = c.titulo;
     document.getElementById("artista").textContent = c.artista;
-    document.getElementById("lugar").textContent = `${l.ciudad}, ${l.pais} · ${GENEROS[c.genero].nombre}${c.anio ? ` · ${c.anio}` : ""}`;
+    document.getElementById("lugar").textContent = `${l.ciudad}, ${l.pais} · ${GENEROS[c.genero].nombre}${c.anio ? ` · ${c.anio}` : ""}${c.idioma ? ` · En ${c.idioma.toLowerCase()}` : ""}`;
     const v = document.getElementById("versiones");
     v.replaceChildren(...(c.videos.length > 1 ? c.videos : []).map((id, n) => {
       const b = document.createElement("button");
