@@ -3,7 +3,7 @@
 // OTRAS guarda el resto de la playlist y las canciones reemplazadas, y no se muestra. Para cambiar una favorita,
 // intercambia las dos líneas. Para sumar una canción nueva, agrega una línea en CANCIONES.
 //   [título, artista, lugar, género, [ids de YouTube], año, idioma]
-// El idioma solo se escribe si la canción no está en español ("Quechua", "Emberá chamí"...).
+// El idioma solo se escribe si la canción no está toda en español ("Quechua", "Portugués", "Español y francés"...).
 // El año es el del primer lanzamiento de la canción con ese artista, no el del video.
 // Casi ninguna de OTRAS lo tiene: agrégalo al pasarlas a CANCIONES.
 // Si una canción tiene varias versiones, pon todos los ids: comparten un solo punto.
@@ -44,7 +44,8 @@ window.GENEROS = {
   valscol: { nombre: "Vals colombiano", color: "#6b7a00", centro: true },
   trova: { nombre: "Nueva trova", color: "#f2c200", centro: true },
   bullerengue: { nombre: "Bullerengue", color: "#00a99d", centro: true },
-  tinku: { nombre: "Tinku", color: "#b34700", centro: true }
+  tinku: { nombre: "Tinku", color: "#b34700", centro: true },
+  mpb: { nombre: "MPB", color: "#5b2a86", centro: true }
 };
 
 // isla: "espana", "canarias" o "bronx" dibuja el lugar en su recuadro aparte, fuera del continente.
@@ -84,6 +85,8 @@ window.LUGARES = {
   bogota:       { ciudad: "Bogotá", pais: "Colombia", lon: -74.07, lat: 4.71 },
   capinota:     { ciudad: "Capinota", pais: "Bolivia", lon: -66.26, lat: -17.71 },
   santacruz:    { ciudad: "Santa Cruz de la Sierra", pais: "Bolivia", lon: -63.18, lat: -17.78 },
+  littleferry:  { ciudad: "Little Ferry", pais: "Nueva Jersey", lon: -74.04, lat: 40.85, isla: "mundo", iso: "840" },
+  tours:        { ciudad: "Tours", pais: "Francia", lon: 0.69, lat: 47.39, isla: "mundo", iso: "250" },
   milan:        { ciudad: "Milán", pais: "Italia", lon: 9.19, lat: 45.46, isla: "mundo", iso: "380" },
   ayacucho:     { ciudad: "Ayacucho", pais: "Perú", lon: -74.22, lat: -13.16 },
   valparaisoant:{ ciudad: "Valparaíso, Antioquia", pais: "Colombia", lon: -75.62, lat: 5.61 },
@@ -181,6 +184,9 @@ window.CANCIONES = [
   ["Tinta y tiempo", "Jorge Drexler", "montevideo", "cantautor", ["rB7q0nr9VTU"], 2022],
   ["Quédate (Music Sessions #52)", "Quevedo y Bizarrap", "laspalmas", "urbano", ["A_g3lMcWVy0"], 2022],
   ["Fiesta pagana 2.0", "Mägo de Oz", "madrid", "rock", ["xvVLWSsKjkI"], 2013],
+  ["Devagarinho", "Gilsons y Mariana Volker", "rio", "mpb", ["NPl2N9eQOn4"], 2020, "Portugués"],
+  ["A letter to my younger self", "Ambar Lucid", "littleferry", "cantautor", ["tGEgfeRlgAM"], 2018, "Español e inglés"],
+  ["Qué vendrá", "Zaz", "tours", "pop", ["6THHrPyZQuQ"], 2018, "Español y francés"],
   ["Mi historia entre tus dedos", "Gianluca Grignani", "milan", "balada", ["aHFAXW840uM"], 1995],
   ["Corazón partío", "Alejandro Sanz", "madrid", "pop", ["ZMUqIoDtSwc"], 1997],
   ["Hijo de la luna", "Mecano", "madrid", "pop", ["OwGG5fX7bxY"], 1986],

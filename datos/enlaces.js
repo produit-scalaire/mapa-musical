@@ -3,6 +3,9 @@
 //   spotify (opcional): lo que sigue a open.spotify.com/track/
 // Si falta uno, el botón abre la búsqueda de esa plataforma.
 window.ENLACES = {
+  "NPl2N9eQOn4": { apple: "devagarinho/1527494992?i=1527495000", deezer: 1049689352 },
+  "tGEgfeRlgAM": { apple: "a-letter-to-my-younger-self/1777806956?i=1777806959", deezer: 3110524871 },
+  "6THHrPyZQuQ": { apple: "que-vendra/1434558684?i=1434559036", deezer: 549932732 },
   "ooP4GFIZTc8": { apple: "tuna-papita/1513054480?i=1513054833", deezer: 958171542 },
   "OwGG5fX7bxY": { apple: "hijo-de-la-luna/1559520584?i=1559520587", deezer: 3786028742 },
   "1Nr_tqkMsJs": { apple: "ojos-color-sol-feat-silvio-rodr%C3%ADguez/828622648?i=828622712", deezer: 75541119 },
