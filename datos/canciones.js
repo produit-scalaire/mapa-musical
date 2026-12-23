@@ -1,5 +1,5 @@
 // Base de datos del mapa. CANCIONES es lo que se ve: una canción favorita por artista
-// (Bad Bunny, Rosalía y Binomio de Oro tienen dos).
+// (Bad Bunny, Rosalía, Binomio de Oro y Milo J tienen dos).
 // OTRAS guarda el resto de la playlist y no se muestra. Para cambiar una favorita,
 // intercambia las dos líneas. Para sumar una canción nueva, agrega una línea en CANCIONES.
 //   [título, artista, lugar, género, [ids de YouTube]]
@@ -37,7 +37,8 @@ window.GENEROS = {
   currulao: { nombre: "Currulao", color: "#0033ff", centro: true },
   bambuco: { nombre: "Bambuco", color: "#9977ff", centro: true },
   plena: { nombre: "Plena", color: "#ff7a5c", centro: true },
-  vals: { nombre: "Vals peruano", color: "#a3001e", centro: true }
+  vals: { nombre: "Vals peruano", color: "#a3001e", centro: true },
+  trova: { nombre: "Nueva trova", color: "#f2c200", centro: true }
 };
 
 // isla: "espana", "canarias" o "bronx" dibuja el lugar en su recuadro aparte, fuera del continente.
@@ -64,6 +65,7 @@ window.LUGARES = {
   jocotenango:  { ciudad: "Jocotenango", pais: "Guatemala", lon: -90.74, lat: 14.58 },
   somoto:       { ciudad: "Somoto", pais: "Nicaragua", lon: -86.58, lat: 13.48 },
   panama:       { ciudad: "Ciudad de Panamá", pais: "Panamá", lon: -79.52, lat: 8.98 },
+  sanantonio:   { ciudad: "San Antonio de los Baños", pais: "Cuba", lon: -82.50, lat: 22.89 },
   habana:       { ciudad: "La Habana", pais: "Cuba", lon: -82.37, lat: 23.11 },
   barranquilla: { ciudad: "Barranquilla", pais: "Colombia", lon: -74.80, lat: 10.97 },
   cartagena:    { ciudad: "Cartagena", pais: "Colombia", lon: -75.51, lat: 10.39 },
@@ -120,6 +122,7 @@ window.CANCIONES = [
   ["El problema", "Ricardo Arjona", "jocotenango", "balada", ["h98e0rJnWGk"]],
   ["Yo no sé mañana", "Luis Enrique", "somoto", "salsa", ["2PVi95J-FMo"]],
   ["Pedro Navaja", "Rubén Blades y Willie Colón", "panama", "salsa", ["ACD_wuxuMzg"]],
+  ["Ojalá", "Silvio Rodríguez", "sanantonio", "trova", ["e7aSHFPcu_E", "BBGmmSdwdwA"]],
   ["La vida es un carnaval", "Celia Cruz", "habana", "salsa", ["AFYJ5axf02o"]],
   ["Waka Waka (Esto es África)", "Shakira", "barranquilla", "pop", ["dzsuE5ugxf4"]],
   ["Rebelión", "Joe Arroyo y La Verdad", "cartagena", "salsa", ["oWBf9hfW_4Y"]],
@@ -145,6 +148,7 @@ window.CANCIONES = [
   ["Mil horas", "Los Abuelos de la Nada", "buenosaires", "rock", ["CUdw-urZ3zg"]],
   ["Don", "Miranda!", "buenosaires", "pop", ["eap0G9ldKc0"]],
   ["Olvídame y pega la vuelta", "Pimpinela", "buenosaires", "balada", ["uLvvtQnQw8s"]],
+  ["Luciérnagas", "Milo J y Silvio Rodríguez", "moron", "fusion", ["ObMo7H8CZRg", "zCh9S4LqDA0"]],
   ["Niño", "Milo J", "moron", "fusion", ["Lg2UXs9SDx4"]],
   ["Tú sin mí", "Dread Mar I", "quequen", "reggae", ["a5fHoAx12DY"]],
   ["Lamento boliviano", "Los Enanitos Verdes", "mendoza", "rock", ["BRuHGchMrD8"]],
