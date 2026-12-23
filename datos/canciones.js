@@ -1,5 +1,5 @@
 // Base de datos del mapa. CANCIONES es lo que se ve: una canción favorita por artista
-// (Bad Bunny tiene dos: una plena y una salsa).
+// (Bad Bunny y Rosalía tienen dos, de géneros distintos).
 // OTRAS guarda el resto de la playlist y no se muestra. Para cambiar una favorita,
 // intercambia las dos líneas. Para sumar una canción nueva, agrega una línea en CANCIONES.
 //   [título, artista, lugar, género, [ids de YouTube]]
@@ -70,6 +70,7 @@ window.LUGARES = {
   medellin:     { ciudad: "Medellín", pais: "Colombia", lon: -75.57, lat: 6.25 },
   cali:         { ciudad: "Cali", pais: "Colombia", lon: -76.53, lat: 3.45 },
   talaigua:     { ciudad: "Talaigua Nuevo", pais: "Colombia", lon: -74.57, lat: 9.30 },
+  valledupar:   { ciudad: "Valledupar", pais: "Colombia", lon: -73.25, lat: 10.46 },
   lajunta:      { ciudad: "La Junta", pais: "Colombia", lon: -73.08, lat: 10.72 },
   bogota:       { ciudad: "Bogotá", pais: "Colombia", lon: -74.07, lat: 4.71 },
   guayaquil:    { ciudad: "Guayaquil", pais: "Ecuador", lon: -79.90, lat: -2.19 },
@@ -83,6 +84,7 @@ window.LUGARES = {
   montevideo:   { ciudad: "Montevideo", pais: "Uruguay", lon: -56.16, lat: -34.90 },
   madrid:       { ciudad: "Madrid", pais: "España", lon: -3.70, lat: 40.42, isla: "espana" },
   barcelona:    { ciudad: "Barcelona", pais: "España", lon: 2.17, lat: 41.39, isla: "espana" },
+  santesteve:   { ciudad: "Sant Esteve Sesrovires", pais: "España", lon: 1.87, lat: 41.49, isla: "espana" },
   laspalmas:    { ciudad: "Las Palmas", pais: "España", lon: -15.43, lat: 28.12, isla: "canarias" },
   cordoba:      { ciudad: "Córdoba", pais: "España", lon: -4.78, lat: 37.89, isla: "espana" },
   doshermanas:  { ciudad: "Dos Hermanas", pais: "España", lon: -5.92, lat: 37.28, isla: "espana" },
@@ -123,6 +125,7 @@ window.CANCIONES = [
   ["Rebelión", "Joe Arroyo y La Verdad", "cartagena", "salsa", ["oWBf9hfW_4Y"]],
   ["Prende la vela", "Totó la Momposina", "talaigua", "cumbia", ["LPd_ry0zaKk"]],
   ["Sin medir distancias", "Diomedes Díaz", "lajunta", "vallenato", ["lAITJiV8xbQ"]],
+  ["Los caminos de la vida", "Los Diablitos", "valledupar", "vallenato", ["5L9itEadUCE"]],
   ["Nunca niegues que te amo", "Los Inquietos del Vallenato", "medellin", "vallenato", ["vNR-vEvj7_0"]],
   ["Vestido de cristal", "Kraken", "medellin", "rock", ["_TsAzJD58Yo", "I4YtarQbE7U"]],
   ["El preso", "Fruko y sus Tesos", "medellin", "salsa", ["FN5oLBXiNvM"]],
@@ -153,12 +156,15 @@ window.CANCIONES = [
   ["Corazón partío", "Alejandro Sanz", "madrid", "pop", ["ZMUqIoDtSwc"]],
   ["Lobo-hombre en París", "La Unión", "madrid", "pop", ["sl4GO6pgRas", "xlNArSsLpYE"]],
   ["La flaca", "Jarabe de Palo", "barcelona", "rock", ["r2g0pM3PMNQ"]],
+  ["La fama", "Rosalía y The Weeknd", "santesteve", "bachata", ["e-CEd6xrRQc"]],
+  ["Despechá", "Rosalía", "santesteve", "bachata", ["5g2hT4GmAGU"]],
   ["Porque te vas", "Jeanette", "barcelona", "pop", ["TjUhXbGdLYo"]],
   ["Aserejé", "Las Ketchup", "cordoba", "pop", ["arZZw8NyPq8"]],
   ["Macarena", "Los del Río", "doshermanas", "pop", ["zWaymcVmJ-A"]],
   ["Sin miedo a nada", "Álex Ubago", "vitoria", "balada", ["mk10O26j5-k"]],
   ["20 de enero", "La Oreja de Van Gogh", "sansebastian", "pop", ["QmhcdlvUIUY"]],
   ["Idilio", "Willie Colón", "bronx", "salsa", ["k8mBAiP5Xos"]],
+  ["Propuesta indecente", "Romeo Santos", "bronx", "bachata", ["QFs3PIZb3js"]],
   ["Obsesión", "Aventura", "bronx", "bachata", ["yQd4xQBlBa0"]],
   ["Darte un beso", "Prince Royce", "bronx", "bachata", ["bdOXnTbyk0g"]]
 ];
