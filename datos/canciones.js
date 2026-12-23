@@ -40,6 +40,7 @@ window.GENEROS = {
   bambuco: { nombre: "Bambuco", color: "#9977ff", centro: true },
   plena: { nombre: "Plena", color: "#ff7a5c", centro: true },
   vals: { nombre: "Vals peruano", color: "#a3001e", centro: true },
+  valscol: { nombre: "Vals colombiano", color: "#6b7a00", centro: true },
   trova: { nombre: "Nueva trova", color: "#f2c200", centro: true },
   bullerengue: { nombre: "Bullerengue", color: "#00a99d", centro: true }
 };
@@ -136,6 +137,7 @@ window.CANCIONES = [
   ["Olvídala", "Binomio de Oro de América", "barranquilla", "vallenato", ["yry3rgGlRUw"], 1997],
   ["Los caminos de la vida", "Los Diablitos", "valledupar", "vallenato", ["5L9itEadUCE"], 1993],
   ["Nunca niegues que te amo", "Los Inquietos del Vallenato", "medellin", "vallenato", ["vNR-vEvj7_0"], 1999],
+  ["El camino de la vida", "Trío América", "medellin", "valscol", ["l-88SToYjGQ"], 1988],
   ["Vestido de cristal", "Kraken", "medellin", "rock", ["_TsAzJD58Yo", "I4YtarQbE7U"], 1989],
   ["El preso", "Fruko y sus Tesos", "medellin", "salsa", ["FN5oLBXiNvM"], 1975],
   ["Mi gente", "J Balvin, Willy William y Beyoncé", "medellin", "urbano", ["00v5Eiz1C5o"], 2017],
