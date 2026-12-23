@@ -45,12 +45,14 @@ window.GENEROS = {
   trova: { nombre: "Nueva trova", color: "#f2c200", centro: true },
   bullerengue: { nombre: "Bullerengue", color: "#00a99d", centro: true },
   tinku: { nombre: "Tinku", color: "#b34700", centro: true },
-  mpb: { nombre: "MPB", color: "#5b2a86", centro: true }
+  mpb: { nombre: "MPB", color: "#5b2a86", centro: true },
+  samba: { nombre: "Samba", color: "#1f9d3a", centro: true }
 };
 
 // isla: "espana", "canarias" o "bronx" dibuja el lugar en su recuadro aparte, fuera del continente.
 // isla: "mundo" lo pone en el mapita del mundo; iso es el código numérico ISO del país, para resaltarlo.
 window.LUGARES = {
+  saopaulo:     { ciudad: "São Paulo", pais: "Brasil", lon: -46.63, lat: -23.55 },
   rio:          { ciudad: "Río de Janeiro", pais: "Brasil", lon: -43.20, lat: -22.91 },
   vegabaja:     { ciudad: "Vega Baja", pais: "Puerto Rico", lon: -66.39, lat: 18.44 },
   sanjuan:      { ciudad: "San Juan", pais: "Puerto Rico", lon: -66.07, lat: 18.44 },
@@ -184,6 +186,8 @@ window.CANCIONES = [
   ["Tinta y tiempo", "Jorge Drexler", "montevideo", "cantautor", ["rB7q0nr9VTU"], 2022],
   ["Quédate (Music Sessions #52)", "Quevedo y Bizarrap", "laspalmas", "urbano", ["A_g3lMcWVy0"], 2022],
   ["Fiesta pagana 2.0", "Mägo de Oz", "madrid", "rock", ["xvVLWSsKjkI"], 2013],
+  ["Apesar de você", "Chico Buarque", "saopaulo", "samba", ["33-bMTOlvx0", "Wq2tp7yIWY4"], 1970, "Portugués"],
+  ["O que é, o que é?", "Gonzaguinha", "rio", "samba", ["wZL7EnZtBss", "LRJfob6miNw"], 1982, "Portugués"],
   ["Devagarinho", "Gilsons y Mariana Volker", "rio", "mpb", ["NPl2N9eQOn4"], 2020, "Portugués"],
   ["A letter to my younger self", "Ambar Lucid", "littleferry", "cantautor", ["tGEgfeRlgAM"], 2018, "Español e inglés"],
   ["Qué vendrá", "Zaz", "tours", "pop", ["6THHrPyZQuQ"], 2018, "Español y francés"],

@@ -42,7 +42,7 @@ h1{font:700 42px/1.02 "Sansita Swashed",Georgia,serif;margin:0 0 6px;text-wrap:b
 #barra input::-moz-range-thumb{box-sizing:border-box;width:24px;height:24px;border:3px solid var(--mar);border-radius:50%;background:var(--tierra);cursor:grab;pointer-events:auto}
 #barra input:focus-visible::-webkit-slider-thumb{outline:3px solid var(--arena)}
 #barra input:focus-visible::-moz-range-thumb{outline:3px solid var(--arena)}
-#idiomas{display:flex;align-items:center;gap:2px;margin:0 0 14px;font-size:14px;white-space:nowrap}
+#idiomas{display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin:0 0 14px;font-size:14px;white-space:nowrap}
 #idiomas button{display:flex;align-items:center;gap:6px;min-height:34px;padding:4px 8px;border:0;border-radius:8px;background:none;color:var(--tierra)}
 #idiomas button:hover{background:var(--mar2)}
 #idiomas button[aria-pressed=true]{background:var(--tierra);color:var(--tinta)}
@@ -90,7 +90,8 @@ h1{font:700 42px/1.02 "Sansita Swashed",Georgia,serif;margin:0 0 6px;text-wrap:b
   #cuenta{margin:0 16px 4px;font-size:14px}
   #anios{position:relative;display:flex;align-items:center;gap:10px;margin:0 16px 6px;font-size:14px}
   #idiomas{margin:0 16px 4px}
-  #idiomas button{min-height:38px}
+  #idiomas{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;font-size:13px}
+  #idiomas button{flex:none;min-height:38px;padding:4px 5px;gap:4px}
   #anios p{flex:none;width:126px;min-height:40px;white-space:nowrap}
   #reinicio{position:absolute;right:0;top:-34px;min-height:40px}
   #barra{flex:1;min-width:0;height:40px}

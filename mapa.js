@@ -2,16 +2,12 @@
   const { MAPA, CANCIONES, LUGARES, GENEROS } = window;
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const movil = () => innerWidth <= 760;
-  // Filtros de idioma en los que aparece una canción. Las bilingües con algo de español van en "es".
-  function lenguas(idioma) {
-    if (!idioma) return ["es"];
-    const l = [];
-    if (/español/i.test(idioma)) l.push("es");
-    if (/portugués/i.test(idioma)) l.push("pt");
-    return l.length ? l : ["nat"];
-  }
+  // Filtro de idioma de una canción: "es", "pt", "int" (mezcla lenguas de fuera, como inglés o francés)
+  // o "nat" (lenguas nativas y criollas de América, las únicas con borde de cuentas).
+  const DE_FUERA = /inglés|francés|italiano|alemán|japonés|coreano|árabe/i;
+  const grupoDe = idioma => !idioma ? "es" : DE_FUERA.test(idioma) ? "int" : /portugués/i.test(idioma) ? "pt" : "nat";
   const canciones = CANCIONES.map(([titulo, artista, lugar, genero, videos, anio, idioma], i) =>
-    ({ i, titulo, artista, lugar, genero, videos, anio, idioma, lenguas: lenguas(idioma) }));
+    ({ i, titulo, artista, lugar, genero, videos, anio, idioma, grupo: grupoDe(idioma) }));
   const paises = topojson.feature(MAPA, MAPA.objects.p).features;
   const mundo = topojson.feature(window.MUNDO, window.MUNDO.objects.p).features;
   const espana = paises.find(p => p.properties.t === "e");
@@ -31,8 +27,8 @@
   let rango = [...ANIOS];
   const todosLosAnios = () => rango[0] === ANIOS[0] && rango[1] === ANIOS[1];
   const enRango = c => todosLosAnios() || c.anio >= rango[0] && c.anio <= rango[1];
-  let idioma = "";                           // "", "es" (español), "pt" (portugués) o "nat" (lenguas nativas y criollas de América)
-  const enIdioma = c => !idioma || c.lenguas.includes(idioma);
+  let idioma = "";                           // "" (todos) o el grupo de lenguas elegido
+  const enIdioma = c => !idioma || c.grupo === idioma;
   const visibles = () => canciones.filter(c => (!filtro || c.genero === filtro) && enRango(c) && enIdioma(c));
 
   // ---------- Geografía ----------
@@ -138,7 +134,7 @@
       const g = en.append("g").attr("class", "punto").attr("tabindex", 0).attr("role", "button")
         .attr("aria-label", c => `${c.titulo}, ${c.artista}, ${LUGARES[c.lugar].ciudad}${c.idioma ? `, en ${c.idioma.toLowerCase()}` : ""}`);
       g.append("circle").attr("class", "aro").attr("fill", c => GENEROS[c.genero].color);
-      g.filter(c => c.lenguas.includes("nat")).append("circle").attr("class", "cuentas");
+      g.filter(c => c.grupo === "nat").append("circle").attr("class", "cuentas");
       g.filter(c => GENEROS[c.genero].centro).append("circle").attr("class", "centro").attr("fill", "#fff").attr("pointer-events", "none");
       g.on("pointerenter", (e, c) => { if (e.pointerType === "mouse") previsualizar(c); })
         .on("pointerleave", (e) => { if (e.pointerType === "mouse") soltar(); })
@@ -155,7 +151,7 @@
       const [x, y, ax, ay] = c.xy = posicion(c, k);
       const g = d3.select(this).attr("transform", `translate(${x},${y})`);
       g.select(".aro").attr("r", r);
-      if (c.lenguas.includes("nat")) {                        // borde de cuentas, siempre un número entero de ellas
+      if (c.grupo === "nat") {                        // borde de cuentas, siempre un número entero de ellas
         const R = r + 1, n = Math.round(2 * Math.PI * R / 5.2);
         g.select(".cuentas").attr("r", R).attr("pathLength", n).attr("stroke-dasharray", "0 1");
       }
