@@ -1,6 +1,6 @@
-# Mapa musical de la lengua española
+# Mapa musical
 
-Mapa de América Latina y España con canciones ubicadas en el lugar de origen de sus artistas. Es una página estática, sin compilación.
+Canciones en español y en las lenguas de América, ubicadas en el lugar de origen de sus artistas. Es una página estática, sin compilación.
 
 - **Sumar canciones:** agrega una línea en `datos/canciones.js`. El formato está explicado al inicio del archivo.
 - **Cambiar la favorita de un artista:** intercambia su línea en `CANCIONES` con la que quieras de `OTRAS`, en el mismo archivo.
