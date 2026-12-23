@@ -126,7 +126,7 @@ window.CANCIONES = [
   ["Mi gente", "J Balvin, Willy William y Beyoncé", "medellin", "urbano", ["00v5Eiz1C5o"]],
   ["Si antes te hubiera conocido", "Karol G", "medellin", "bachata", ["QCZZwZQ4qNs"]],
   ["A Dios le pido", "Juanes", "medellin", "rock", ["kMIaYXxLnUA"]],
-  ["El pibe de mi barrio", "Doctor Krápula", "bogota", "ska", ["arddc9f__Fo", "JjjY-abZWOE"]],
+  ["La fuerza del amor", "Doctor Krápula", "bogota", "ska", ["HRFVs4tjAN4", "2B21oX066XU"]],
   ["Sabor a mí", "Monsieur Periné", "bogota", "bolero", ["1KZ9osr-a8I", "JWfIg5QkWe8"]],
   ["Cali pachanguero", "Grupo Niche", "bogota", "salsa", ["7KxkMLAZlzw", "UwOdI15MKSA"]],
   ["Me rehúso", "Danny Ocean", "caracas", "urbano", ["aDCcLQto5BM"]],
@@ -159,6 +159,7 @@ window.CANCIONES = [
 
 // Guardadas, no se muestran en el mapa.
 window.OTRAS = [
+  ["El pibe de mi barrio", "Doctor Krápula", "bogota", "ska", ["arddc9f__Fo", "JjjY-abZWOE"]],
   ["Turista", "Bad Bunny", "vegabaja", "bolero", ["H7-7TXXnw8I"]],
   ["La noche de anoche", "Bad Bunny y Rosalía", "vegabaja", "urbano", ["f5omY8jVrSM"]],
   ["Ojos color sol", "Calle 13 y Silvio Rodríguez", "sanjuan", "fusion", ["1Nr_tqkMsJs"]],
