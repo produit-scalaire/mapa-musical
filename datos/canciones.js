@@ -1,5 +1,5 @@
 // Base de datos del mapa. CANCIONES es lo que se ve: una canción favorita por artista
-// (Bad Bunny, Rosalía, Binomio de Oro, Milo J, Totó la Momposina, Jorge Drexler, Juanes, Calle 13 y Los Prisioneros tienen dos).
+// (Bad Bunny, Rosalía, Binomio de Oro, Milo J, Totó la Momposina, Jorge Drexler, Juanes, Calle 13, Los Prisioneros y Shakira tienen dos).
 // OTRAS guarda el resto de la playlist y las canciones reemplazadas, y no se muestra. Para cambiar una favorita,
 // intercambia las dos líneas. Para sumar una canción nueva, agrega una línea en CANCIONES.
 //   [título, artista, lugar, género, [ids de YouTube], año, idioma]
@@ -143,6 +143,7 @@ window.CANCIONES = [
   ["Pedro Navaja", "Rubén Blades y Willie Colón", "panama", "salsa", ["ACD_wuxuMzg"], 1978],
   ["Ojalá", "Silvio Rodríguez", "sanantonio", "trova", ["e7aSHFPcu_E", "BBGmmSdwdwA"], 1978],
   ["La vida es un carnaval", "Celia Cruz", "habana", "salsa", ["AFYJ5axf02o"], 1998],
+  ["Boig per tu", "Shakira", "barranquilla", "pop", ["3BwJBUwTRo4", "x_42S_7-GLk"], 2014, "Catalán"],
   ["Waka Waka (Esto es África)", "Shakira", "barranquilla", "pop", ["dzsuE5ugxf4"], 2010],
   ["Rebelión", "Joe Arroyo y La Verdad", "cartagena", "salsa", ["oWBf9hfW_4Y"], 1986],
   ["Aguacero de mayo", "Totó la Momposina", "talaigua", "bullerengue", ["goTo4yNHXWM", "IWVUBHXZ7as"], 1984],

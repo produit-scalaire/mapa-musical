@@ -4,7 +4,7 @@
   const movil = () => innerWidth <= 760;
   // Filtro de idioma de una canción: "es", "pt", "int" (mezcla lenguas de fuera, como inglés o francés)
   // "" (instrumental, solo sale en "Todos") o "nat" (lenguas nativas y criollas de América, las únicas con borde de cuentas).
-  const DE_FUERA = /inglés|francés|italiano|alemán|japonés|coreano|árabe/i;
+  const DE_FUERA = /inglés|francés|catalán|italiano|alemán|japonés|coreano|árabe/i;
   const grupoDe = idioma => !idioma ? "es" : idioma === "Instrumental" ? "" : DE_FUERA.test(idioma) ? "int" : /portugués/i.test(idioma) ? "pt" : "nat";
   const canciones = CANCIONES.map(([titulo, artista, lugar, genero, videos, anio, idioma], i) =>
     ({ i, titulo, artista, lugar, genero: RITMOS[genero] ? "folclor" : genero, ritmo: RITMOS[genero], videos, anio, idioma, grupo: grupoDe(idioma) }));
