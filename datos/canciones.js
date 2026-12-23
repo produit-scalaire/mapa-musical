@@ -1,11 +1,11 @@
 // Base de datos del mapa. CANCIONES es lo que se ve: una canción favorita por artista
-// (Bad Bunny, Rosalía, Binomio de Oro, Milo J, Totó la Momposina, Jorge Drexler y Juanes tienen dos).
-// OTRAS guarda el resto de la playlist y no se muestra. Para cambiar una favorita,
+// (Bad Bunny, Rosalía, Binomio de Oro, Milo J, Totó la Momposina, Jorge Drexler, Juanes y Calle 13 tienen dos).
+// OTRAS guarda el resto de la playlist y las canciones reemplazadas, y no se muestra. Para cambiar una favorita,
 // intercambia las dos líneas. Para sumar una canción nueva, agrega una línea en CANCIONES.
 //   [título, artista, lugar, género, [ids de YouTube], año, idioma]
 // El idioma solo se escribe si la canción no está en español ("Quechua", "Emberá chamí"...).
 // El año es el del primer lanzamiento de la canción con ese artista, no el del video.
-// Las de OTRAS no lo tienen: agrégalo al pasarlas a CANCIONES.
+// Casi ninguna de OTRAS lo tiene: agrégalo al pasarlas a CANCIONES.
 // Si una canción tiene varias versiones, pon todos los ids: comparten un solo punto.
 // El lugar es donde se formó el grupo, o la ciudad de origen del solista que canta
 // (no la del productor ni la del invitado).
@@ -110,6 +110,7 @@ window.CANCIONES = [
   ["DtMF", "Bad Bunny", "vegabaja", "plena", ["v9T_MGfzq7I"], 2025],
   ["Baile inolvidable", "Bad Bunny", "vegabaja", "salsa", ["a1Femq4NPxs", "2Y4zvxK0wYM"], 2025],
   ["Latinoamérica", "Calle 13", "sanjuan", "fusion", ["DkFJE8ZdeG8"], 2010],
+  ["Ojos color sol", "Calle 13 y Silvio Rodríguez", "sanjuan", "fusion", ["1Nr_tqkMsJs"], 2014],
   ["Desencuentro", "Residente y Soko", "sanjuan", "fusion", ["5xGqUompVVQ"], 2017],
   ["Salió el sol", "Don Omar", "sanjuan", "urbano", ["Z-3su2ov8Vg"], 2006],
   ["Casi te envidio", "Andy Montañez", "sanjuan", "salsa", ["mScG_BVjM0g"], 1988],
@@ -151,12 +152,12 @@ window.CANCIONES = [
   ["Volverte a ver", "Juanes", "medellin", "rock", ["ihE74nG8ioc"], 2004],
   ["A Dios le pido", "Juanes", "medellin", "rock", ["kMIaYXxLnUA"], 2002],
   ["La fuerza del amor", "Doctor Krápula", "bogota", "ska", ["HRFVs4tjAN4", "2B21oX066XU"], 2005],
-  ["Cóndor pasa", "Linaje Originarios", "valparaisoant", "fusion", ["8Q68wBc4naQ"], 2016, "Emberá chamí"],
+  ["Hijos indígenas", "Linaje Originarios", "valparaisoant", "fusion", ["FvYj0XAuTVE"], 2015, "Emberá chamí"],
   ["Un manual sin instrucciones", "V for Volume", "bogota", "rock", ["kQUba3LwqRA"], 2012],
   ["Sabor a mí", "Monsieur Periné", "bogota", "bolero", ["1KZ9osr-a8I", "JWfIg5QkWe8"], 2012],
   ["Cali pachanguero", "Grupo Niche", "bogota", "salsa", ["7KxkMLAZlzw", "UwOdI15MKSA"], 1984],
   ["Reminiscencias", "Julio Jaramillo", "guayaquil", "vals", ["0KzONZO-ppA"], 1968],
-  ["Corazón contento", "Uchpa", "ayacucho", "rock", ["PuGQSM-uZWQ"], 2000, "Quechua"],
+  ["Por las puras", "Uchpa", "ayacucho", "rock", ["KoQJ0RnA2XY"], 2010, "Quechua"],
   ["La bomba", "Azul Azul", "santacruz", "pop", ["tEVyDmcF7u0", "h_xgZtLjhPg"], 1998],
   ["Me rehúso", "Danny Ocean", "caracas", "urbano", ["aDCcLQto5BM"], 2016],
   ["Llorarás", "Oscar D'León", "caracas", "salsa", ["41DPpQy8_QE"], 1975],
@@ -179,6 +180,7 @@ window.CANCIONES = [
   ["Fiesta pagana 2.0", "Mägo de Oz", "madrid", "rock", ["xvVLWSsKjkI"], 2013],
   ["Mi historia entre tus dedos", "Gianluca Grignani", "milan", "balada", ["aHFAXW840uM"], 1995],
   ["Corazón partío", "Alejandro Sanz", "madrid", "pop", ["ZMUqIoDtSwc"], 1997],
+  ["Hijo de la luna", "Mecano", "madrid", "pop", ["OwGG5fX7bxY"], 1986],
   ["Lobo-hombre en París", "La Unión", "madrid", "pop", ["sl4GO6pgRas", "xlNArSsLpYE"], 1984],
   ["La flaca", "Jarabe de Palo", "barcelona", "rock", ["r2g0pM3PMNQ"], 1996],
   ["La fama", "Rosalía y The Weeknd", "santesteve", "bachata", ["e-CEd6xrRQc"], 2021],
@@ -196,10 +198,11 @@ window.CANCIONES = [
 
 // Guardadas, no se muestran en el mapa.
 window.OTRAS = [
+  ["Cóndor pasa", "Linaje Originarios", "valparaisoant", "fusion", ["8Q68wBc4naQ"], 2016, "Emberá chamí"],
+  ["Corazón contento", "Uchpa", "ayacucho", "rock", ["PuGQSM-uZWQ"], 2000, "Quechua"],
   ["El pibe de mi barrio", "Doctor Krápula", "bogota", "ska", ["arddc9f__Fo", "JjjY-abZWOE"]],
   ["Turista", "Bad Bunny", "vegabaja", "bolero", ["H7-7TXXnw8I"]],
   ["La noche de anoche", "Bad Bunny y Rosalía", "vegabaja", "urbano", ["f5omY8jVrSM"]],
-  ["Ojos color sol", "Calle 13 y Silvio Rodríguez", "sanjuan", "fusion", ["1Nr_tqkMsJs"]],
   ["El aguante", "Calle 13", "sanjuan", "fusion", ["LUk73pUe9i4"]],
   ["Labios compartidos", "Maná", "guadalajara", "rock", ["1IgOZaQqB58"]],
   ["Si no te hubieras ido", "Maná", "guadalajara", "rock", ["rcd6DDmq8MY"]],
