@@ -144,6 +144,7 @@ window.CANCIONES = [
   ["Si antes te hubiera conocido", "Karol G", "medellin", "bachata", ["QCZZwZQ4qNs"], 2024],
   ["A Dios le pido", "Juanes", "medellin", "rock", ["kMIaYXxLnUA"], 2002],
   ["La fuerza del amor", "Doctor Krápula", "bogota", "ska", ["HRFVs4tjAN4", "2B21oX066XU"], 2005],
+  ["Un manual sin instrucciones", "V for Volume", "bogota", "rock", ["kQUba3LwqRA"], 2012],
   ["Sabor a mí", "Monsieur Periné", "bogota", "bolero", ["1KZ9osr-a8I", "JWfIg5QkWe8"], 2012],
   ["Cali pachanguero", "Grupo Niche", "bogota", "salsa", ["7KxkMLAZlzw", "UwOdI15MKSA"], 1984],
   ["Reminiscencias", "Julio Jaramillo", "guayaquil", "vals", ["0KzONZO-ppA"], 1968],
