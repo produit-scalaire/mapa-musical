@@ -1,5 +1,5 @@
 // Base de datos del mapa. CANCIONES es lo que se ve: una canción favorita por artista
-// (Bad Bunny, Rosalía, Binomio de Oro, Milo J, Totó la Momposina y Jorge Drexler tienen dos).
+// (Bad Bunny, Rosalía, Binomio de Oro, Milo J, Totó la Momposina, Jorge Drexler y Juanes tienen dos).
 // OTRAS guarda el resto de la playlist y no se muestra. Para cambiar una favorita,
 // intercambia las dos líneas. Para sumar una canción nueva, agrega una línea en CANCIONES.
 //   [título, artista, lugar, género, [ids de YouTube], año]
@@ -143,6 +143,7 @@ window.CANCIONES = [
   ["El preso", "Fruko y sus Tesos", "medellin", "salsa", ["FN5oLBXiNvM"], 1975],
   ["Mi gente", "J Balvin, Willy William y Beyoncé", "medellin", "urbano", ["00v5Eiz1C5o"], 2017],
   ["Si antes te hubiera conocido", "Karol G", "medellin", "bachata", ["QCZZwZQ4qNs"], 2024],
+  ["Volverte a ver", "Juanes", "medellin", "rock", ["ihE74nG8ioc"], 2004],
   ["A Dios le pido", "Juanes", "medellin", "rock", ["kMIaYXxLnUA"], 2002],
   ["La fuerza del amor", "Doctor Krápula", "bogota", "ska", ["HRFVs4tjAN4", "2B21oX066XU"], 2005],
   ["Un manual sin instrucciones", "V for Volume", "bogota", "rock", ["kQUba3LwqRA"], 2012],
