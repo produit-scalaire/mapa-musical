@@ -140,6 +140,7 @@ window.CANCIONES = [
   ["Niño", "Milo J", "moron", "fusion", ["Lg2UXs9SDx4"]],
   ["Tú sin mí", "Dread Mar I", "quequen", "reggae", ["a5fHoAx12DY"]],
   ["Lamento boliviano", "Los Enanitos Verdes", "mendoza", "rock", ["BRuHGchMrD8"]],
+  ["Sentimiento original", "Gondwana", "santiago", "reggae", ["4DZ2QM3xa_8"]],
   ["Tren al sur", "Los Prisioneros", "santiago", "rock", ["eDipH-myZWE"]],
   ["Tu falta de querer", "Mon Laferte", "vina", "cantautor", ["WT-VE9OyAJk"]],
   ["Ya no sé qué hacer conmigo", "El Cuarteto de Nos", "montevideo", "rock", ["y9LlnLTH87U"]],
