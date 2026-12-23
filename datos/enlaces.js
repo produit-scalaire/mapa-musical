@@ -3,11 +3,6 @@
 //   spotify (opcional): lo que sigue a open.spotify.com/track/
 // Si falta uno, el botón abre la búsqueda de esa plataforma.
 window.ENLACES = {
-  "q5J8vSPlH6I": { apple: "antioque%C3%B1ita/1417354612?i=1417354916", deezer: 533138762 },
-  "cAcpEqp7Zaw": { apple: "ay-mi-llanura/1730602159?i=1730602172", deezer: 2659960332 },
-  "cMLursVQsws": { apple: "carmen-de-bolivar-feat-matilde-diaz/1041053293?i=1041053300", deezer: 110378926 },
-  "mw-AFUGopjw": { deezer: 557960392 },
-  "aId1h7DMABg": { apple: "la-cucharita/1735825394?i=1735825944", deezer: 2702724262 },
   "goTo4yNHXWM": { apple: "aguacero-de-mayo/6807170826?i=6807170836", deezer: 4257210031 },
   "vhSIbvh1Soo": { apple: "coraz%C3%B3n-impar/1613929453?i=1613929462", deezer: 1707692307 },
   "ObMo7H8CZRg": { apple: "luci%C3%A9rnagas/1839970139?i=1839970316", deezer: 3567647331 },
