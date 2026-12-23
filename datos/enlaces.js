@@ -3,6 +3,7 @@
 //   spotify (opcional): lo que sigue a open.spotify.com/track/
 // Si falta uno, el botón abre la búsqueda de esa plataforma.
 window.ENLACES = {
+  "tEVyDmcF7u0": { apple: "la-bomba/574008596?i=574008989", deezer: 61643896 },
   "kQUba3LwqRA": { apple: "un-manual-sin-instrucciones/507457258?i=507457259", deezer: 76249450 },
   "l-88SToYjGQ": { apple: "el-camino-de-la-vida/1298314387?i=1298314666", deezer: 419399932 },
   "goTo4yNHXWM": { apple: "aguacero-de-mayo/6807170826?i=6807170836", deezer: 4257210031 },
