@@ -1,13 +1,14 @@
 (() => {
-  const { MAPA, CANCIONES, LUGARES, GENEROS } = window;
+  const { MAPA, CANCIONES, LUGARES, GENEROS, RITMOS } = window;
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const movil = () => innerWidth <= 760;
   // Filtro de idioma de una canción: "es", "pt", "int" (mezcla lenguas de fuera, como inglés o francés)
-  // o "nat" (lenguas nativas y criollas de América, las únicas con borde de cuentas).
+  // "" (instrumental, solo sale en "Todos") o "nat" (lenguas nativas y criollas de América, las únicas con borde de cuentas).
   const DE_FUERA = /inglés|francés|italiano|alemán|japonés|coreano|árabe/i;
-  const grupoDe = idioma => !idioma ? "es" : DE_FUERA.test(idioma) ? "int" : /portugués/i.test(idioma) ? "pt" : "nat";
+  const grupoDe = idioma => !idioma ? "es" : idioma === "Instrumental" ? "" : DE_FUERA.test(idioma) ? "int" : /portugués/i.test(idioma) ? "pt" : "nat";
   const canciones = CANCIONES.map(([titulo, artista, lugar, genero, videos, anio, idioma], i) =>
-    ({ i, titulo, artista, lugar, genero, videos, anio, idioma, grupo: grupoDe(idioma) }));
+    ({ i, titulo, artista, lugar, genero: RITMOS[genero] ? "folclor" : genero, ritmo: RITMOS[genero], videos, anio, idioma, grupo: grupoDe(idioma) }));
+  const enLengua = c => c.grupo ? `en ${c.idioma.toLowerCase()}` : "instrumental";
   const paises = topojson.feature(MAPA, MAPA.objects.p).features;
   const mundo = topojson.feature(window.MUNDO, window.MUNDO.objects.p).features;
   const espana = paises.find(p => p.properties.t === "e");
@@ -132,7 +133,7 @@
     guias = gGuias.selectAll("line").data(v, c => c.i).join("line").attr("class", "guia");
     puntos = gPuntos.selectAll("g.punto").data(v, c => c.i).join(en => {
       const g = en.append("g").attr("class", "punto").attr("tabindex", 0).attr("role", "button")
-        .attr("aria-label", c => `${c.titulo}, ${c.artista}, ${LUGARES[c.lugar].ciudad}${c.idioma ? `, en ${c.idioma.toLowerCase()}` : ""}`);
+        .attr("aria-label", c => `${c.titulo}, ${c.artista}, ${LUGARES[c.lugar].ciudad}${c.idioma ? `, ${enLengua(c)}` : ""}`);
       g.append("circle").attr("class", "aro").attr("fill", c => GENEROS[c.genero].color);
       g.filter(c => c.grupo === "nat").append("circle").attr("class", "cuentas");
       g.filter(c => GENEROS[c.genero].centro).append("circle").attr("class", "centro").attr("fill", "#fff").attr("pointer-events", "none");
@@ -321,7 +322,7 @@
     actual = c;
     tarjeta.querySelector("h2").textContent = c.titulo;
     document.getElementById("artista").textContent = c.artista;
-    document.getElementById("lugar").textContent = `${l.ciudad}, ${l.pais} · ${GENEROS[c.genero].nombre}${c.anio ? ` · ${c.anio}` : ""}${c.idioma ? ` · En ${c.idioma.toLowerCase()}` : ""}`;
+    document.getElementById("lugar").textContent = `${l.ciudad}, ${l.pais} · ${GENEROS[c.genero].nombre}${c.ritmo ? ` · ${c.ritmo}` : ""}${c.anio ? ` · ${c.anio}` : ""}${c.idioma ? ` · ${enLengua(c).replace(/^./, l => l.toUpperCase())}` : ""}`;
     const v = document.getElementById("versiones");
     v.replaceChildren(...(c.videos.length > 1 ? c.videos : []).map((id, n) => {
       const b = document.createElement("button");

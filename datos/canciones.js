@@ -1,9 +1,9 @@
 // Base de datos del mapa. CANCIONES es lo que se ve: una canción favorita por artista
-// (Bad Bunny, Rosalía, Binomio de Oro, Milo J, Totó la Momposina, Jorge Drexler, Juanes y Calle 13 tienen dos).
+// (Bad Bunny, Rosalía, Binomio de Oro, Milo J, Totó la Momposina, Jorge Drexler, Juanes, Calle 13 y Los Prisioneros tienen dos).
 // OTRAS guarda el resto de la playlist y las canciones reemplazadas, y no se muestra. Para cambiar una favorita,
 // intercambia las dos líneas. Para sumar una canción nueva, agrega una línea en CANCIONES.
 //   [título, artista, lugar, género, [ids de YouTube], año, idioma]
-// El idioma solo se escribe si la canción no está toda en español ("Quechua", "Portugués", "Español y francés"...).
+// El idioma solo se escribe si la canción no está toda en español ("Quechua", "Portugués", "Español y francés"...) o si es "Instrumental".
 // El año es el del primer lanzamiento de la canción con ese artista, no el del video.
 // Casi ninguna de OTRAS lo tiene: agrégalo al pasarlas a CANCIONES.
 // Si una canción tiene varias versiones, pon todos los ids: comparten un solo punto.
@@ -11,44 +11,40 @@
 // (no la del productor ni la del invitado).
 
 window.GENEROS = {
-  urbano:   { nombre: "Reguetón y urbano",     color: "#e0267d" },
-  fusion:   { nombre: "Rap y fusión",          color: "#7a3fc4" },
-  salsa:    { nombre: "Salsa",                 color: "#d9391a" },
-  bachata:  { nombre: "Bachata y merengue",    color: "#f08a00" },
-  rock:     { nombre: "Rock",                  color: "#23262f" },
-  pop:      { nombre: "Pop",                   color: "#1f7fe0" },
-  balada:   { nombre: "Balada",       color: "#8a5a34" },
-  cantautor:{ nombre: "Cantautor y alternativo", color: "#2b9348" },
-  // Estos aparecen atenuados mientras no tengan canciones.
+  urbano: { nombre: "Reguetón y urbano", color: "#e0267d" },
+  fusion: { nombre: "Rap y fusión", color: "#7a3fc4" },
+  salsa: { nombre: "Salsa", color: "#d9391a" },
+  bachata: { nombre: "Bachata y merengue", color: "#f08a00" },
+  rock: { nombre: "Rock", color: "#23262f" },
+  pop: { nombre: "Pop", color: "#1f7fe0" },
+  balada: { nombre: "Balada", color: "#8a5a34" },
+  cantautor: { nombre: "Cantautor y alternativo", color: "#2b9348" },
+  folclor: { nombre: "Folclor", color: "#00b8a4" },
+  trova: { nombre: "Nueva trova y nueva canción", color: "#f2c200", centro: true },
+  // Los que no tienen canciones aparecen atenuados.
   cumbia: { nombre: "Cumbia", color: "#ffdd00" },
   vallenato: { nombre: "Vallenato", color: "#6ccf1e" },
   ranchera: { nombre: "Ranchera", color: "#770055" },
   corrido: { nombre: "Corrido", color: "#a88ca8" },
   tango: { nombre: "Tango", color: "#1512a0" },
-  huayno: { nombre: "Huayno", color: "#ffb0fa" },
-  chacarera: { nombre: "Chacarera y zamba", color: "#22cdf5" },
-  joropo: { nombre: "Joropo", color: "#7dfac0" },
   flamenco: { nombre: "Flamenco", color: "#a9bcff" },
   reggae: { nombre: "Reggae", color: "#0a5a12" },
-  ska: { nombre: "Ska", color: "#000000", centro: true },
   electronica: { nombre: "Electrónica", color: "#d61cff" },
   // Con tantos géneros el color no basta: "centro" les pone un punto blanco en medio.
+  ska: { nombre: "Ska", color: "#000000", centro: true },
   bolero: { nombre: "Bolero", color: "#ff66dd", centro: true },
-  carranga: { nombre: "Carranga", color: "#aabb88", centro: true },
-  porro: { nombre: "Porro", color: "#e6a15c", centro: true },
   champeta: { nombre: "Champeta", color: "#99ff00", centro: true },
-  currulao: { nombre: "Currulao", color: "#0033ff", centro: true },
-  bambuco: { nombre: "Bambuco", color: "#9977ff", centro: true },
-  plena: { nombre: "Plena", color: "#ff7a5c", centro: true },
-  vals: { nombre: "Vals peruano", color: "#a3001e", centro: true },
-  valscol: { nombre: "Vals colombiano", color: "#6b7a00", centro: true },
-  trova: { nombre: "Nueva trova", color: "#f2c200", centro: true },
-  bullerengue: { nombre: "Bullerengue", color: "#00a99d", centro: true },
-  tinku: { nombre: "Tinku", color: "#b34700", centro: true },
-  mpb: { nombre: "MPB", color: "#5b2a86", centro: true },
-  samba: { nombre: "Samba", color: "#1f9d3a", centro: true },
-  bossa: { nombre: "Bossa nova", color: "#0f8fb8", centro: true },
-  nuevacancion: { nombre: "Nueva canción", color: "#4f6d8f", centro: true }
+  samba: { nombre: "Samba", color: "#e03c00", centro: true },
+  bossa: { nombre: "Bossa nova", color: "#0f6fd0", centro: true },
+  mpb: { nombre: "MPB", color: "#5b2a86", centro: true }
+};
+
+// Ritmos que se juntan en el género "Folclor". La tarjeta muestra el ritmo exacto: "Folclor · Tinku".
+// En CANCIONES se escribe la clave del ritmo, no "folclor".
+window.RITMOS = {
+  bambuco: "Bambuco", bullerengue: "Bullerengue", carranga: "Carranga", chacarera: "Chacarera", currulao: "Currulao",
+  huayno: "Huayno", joropo: "Joropo", plena: "Plena", porro: "Porro", tinku: "Tinku",
+  vals: "Vals peruano", valscol: "Vals colombiano", zamba: "Zamba"
 };
 
 // isla: "espana", "canarias" o "bronx" dibuja el lugar en su recuadro aparte, fuera del continente.
@@ -182,10 +178,12 @@ window.CANCIONES = [
   ["Luciérnagas", "Milo J y Silvio Rodríguez", "moron", "fusion", ["ObMo7H8CZRg", "zCh9S4LqDA0"], 2025],
   ["Niño", "Milo J", "moron", "fusion", ["Lg2UXs9SDx4"], 2025],
   ["Tú sin mí", "Dread Mar I", "quequen", "reggae", ["a5fHoAx12DY"], 2010],
-  ["Como la cigarra", "Mercedes Sosa", "tucuman", "nuevacancion", ["yQQLIm_ALhM", "ArcS3QeYR8s"], 1979],
+  ["Como la cigarra", "Mercedes Sosa", "tucuman", "trova", ["yQQLIm_ALhM", "ArcS3QeYR8s"], 1979],
   ["Lamento boliviano", "Los Enanitos Verdes", "mendoza", "rock", ["BRuHGchMrD8"], 1994],
   ["Sentimiento original", "Gondwana", "santiago", "reggae", ["4DZ2QM3xa_8"], 1997],
-  ["El derecho de vivir en paz", "Víctor Jara", "santiago", "nuevacancion", ["XkXise2bHE0"], 1971],
+  ["El derecho de vivir en paz", "Víctor Jara", "santiago", "trova", ["XkXise2bHE0"], 1971],
+  ["Alturas", "Inti-Illimani", "santiago", "trova", ["3iMrKlVvkDI", "WR0J_oCM6U8"], 1973, "Instrumental"],
+  ["Por qué no se van", "Los Prisioneros", "santiago", "rock", ["5_dtgsbQlYg"], 1986],
   ["Tren al sur", "Los Prisioneros", "santiago", "rock", ["eDipH-myZWE"], 1990],
   ["Tu falta de querer", "Mon Laferte", "vina", "cantautor", ["WT-VE9OyAJk"], 2015],
   ["Ya no sé qué hacer conmigo", "El Cuarteto de Nos", "montevideo", "rock", ["y9LlnLTH87U"], 2006],
@@ -252,7 +250,6 @@ window.OTRAS = [
   ["Bajo de la piel", "Milo J", "moron", "fusion", ["9GCyD6HexgM"]],
   ["Solifican12", "Milo J", "moron", "fusion", ["7WBy2u9epeM"]],
   ["Tu cárcel", "Los Enanitos Verdes", "mendoza", "rock", ["BQAKKp6ziD0"]],
-  ["Por qué no se van", "Los Prisioneros", "santiago", "rock", ["5_dtgsbQlYg"]],
   ["Pa pa pa", "Los Prisioneros", "santiago", "rock", ["bLdgYSLUMbo"]],
   ["Mi buen amor", "Mon Laferte y Enrique Bunbury", "vina", "cantautor", ["13m9v78uNJk"]],
   ["Amor completo", "Mon Laferte", "vina", "cantautor", ["PQlG1gznMBE"]],
