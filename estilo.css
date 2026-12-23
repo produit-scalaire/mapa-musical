@@ -24,11 +24,25 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 #panel{position:fixed;left:12px;top:12px;width:330px;padding:14px 16px 16px;border-radius:14px;max-height:calc(100% - 24px);overflow-y:auto;scrollbar-width:thin;background:var(--mar);color:var(--tierra)}
 h1{font:700 34px/1.02 "Sansita Swashed",Georgia,serif;margin:0 0 10px;text-wrap:balance}
-#cuenta{margin:0 0 18px}
+#cuenta{margin:0 0 12px}
+#anios{margin:0 0 14px}
+#anios p{display:flex;align-items:center;gap:6px;min-height:28px;margin:0;font-variant-numeric:tabular-nums}
+#rango{font-weight:700}
+#reinicio{margin-left:auto;min-height:28px;padding:0 4px;border:0;background:none;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+#barra{--a:0;--b:1;position:relative;height:32px}
+#barra::before{content:"";position:absolute;left:0;right:0;top:14px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--mar2) calc(12px + (100% - 24px)*var(--a)),var(--arena) 0 calc(12px + (100% - 24px)*var(--b)),var(--mar2) 0)}
+#barra input{position:absolute;inset:0;width:100%;height:100%;margin:0;appearance:none;-webkit-appearance:none;background:none;pointer-events:none;outline:none}
+#barra input::-webkit-slider-runnable-track{height:32px;background:none}
+#barra input::-moz-range-track{height:32px;background:none}
+#barra input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:4px;border:3px solid var(--mar);border-radius:50%;background:var(--tierra);cursor:grab;pointer-events:auto}
+#barra input::-moz-range-thumb{box-sizing:border-box;width:24px;height:24px;border:3px solid var(--mar);border-radius:50%;background:var(--tierra);cursor:grab;pointer-events:auto}
+#barra input:focus-visible::-webkit-slider-thumb{outline:3px solid var(--arena)}
+#barra input:focus-visible::-moz-range-thumb{outline:3px solid var(--arena)}
 #filtros{display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
 #filtros button{display:flex;align-items:center;gap:8px;min-height:34px;padding:4px 11px 4px 8px;border:0;border-radius:18px;background:var(--mar2);color:var(--tierra);white-space:nowrap}
 #filtros button:hover{background:#083f42}
 #filtros button[aria-pressed=true]{background:var(--tierra);color:var(--tinta)}
+#filtros .vacio:not([aria-pressed=true]){opacity:.5}
 #filtros i{width:16px;height:16px;border-radius:50%;border:2px solid #fff;flex:none}
 #pendientes p{margin:14px 0 6px;font-size:13px}
 #proximos{display:flex;flex-wrap:wrap;gap:5px 12px}
@@ -63,7 +77,16 @@ h1{font:700 34px/1.02 "Sansita Swashed",Georgia,serif;margin:0 0 10px;text-wrap:
 @media (max-width:760px){
   #panel{left:0;right:0;top:0;width:auto;padding:14px 0 0;border-radius:0}
   h1{font-size:27px;margin:0 16px 4px}
-  #cuenta{margin:0 16px 10px;font-size:14px}
+  #cuenta{margin:0 16px 4px;font-size:14px}
+  #anios{position:relative;display:flex;align-items:center;gap:10px;margin:0 16px 6px;font-size:14px}
+  #anios p{flex:none;width:126px;min-height:40px;white-space:nowrap}
+  #reinicio{position:absolute;right:0;top:-34px;min-height:40px}
+  #barra{flex:1;min-width:0;height:40px}
+  #barra::before{top:18px}
+  #barra input::-webkit-slider-runnable-track{height:40px}
+  #barra input::-moz-range-track{height:40px}
+  #barra input::-webkit-slider-thumb{width:28px;height:28px;margin-top:6px}
+  #barra input::-moz-range-thumb{width:28px;height:28px}
   #filtros{flex-wrap:nowrap;overflow-x:auto;padding:2px 16px 8px;scrollbar-width:none}
   #filtros button{min-height:40px;flex:none}
   #pendientes{display:flex;align-items:center;gap:12px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}

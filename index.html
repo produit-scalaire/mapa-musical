@@ -14,6 +14,13 @@
 <header id="panel">
   <h1>Mapa musical de la lengua española</h1>
   <p id="cuenta" aria-live="polite"></p>
+  <div id="anios" role="group" aria-label="Filtrar por año">
+    <p>Años: <output id="rango" for="desde hasta"></output> <button id="reinicio" hidden>Ver todos</button></p>
+    <div id="barra">
+      <input id="desde" type="range" step="1" aria-label="Desde el año">
+      <input id="hasta" type="range" step="1" aria-label="Hasta el año">
+    </div>
+  </div>
   <div id="filtros" role="group" aria-label="Filtrar por género"></div>
   <div id="pendientes">
     <p>Todavía sin canciones</p>

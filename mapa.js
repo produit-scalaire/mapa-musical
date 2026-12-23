@@ -2,8 +2,8 @@
   const { MAPA, CANCIONES, LUGARES, GENEROS } = window;
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const movil = () => innerWidth <= 760;
-  const canciones = CANCIONES.map(([titulo, artista, lugar, genero, videos], i) =>
-    ({ i, titulo, artista, lugar, genero, videos }));
+  const canciones = CANCIONES.map(([titulo, artista, lugar, genero, videos, anio], i) =>
+    ({ i, titulo, artista, lugar, genero, videos, anio }));
   const paises = topojson.feature(MAPA, MAPA.objects.p).features;
   const espana = paises.find(p => p.properties.t === "e");
   const canarias = paises.find(p => p.properties.t === "k");
@@ -18,12 +18,16 @@
     .append("circle").attr("cx", .5).attr("cy", .5).attr("r", .5);
 
   let filtro = null, T = d3.zoomIdentity, cache = new Map(), ancho, alto;
-  const visibles = () => canciones.filter(c => !filtro || c.genero === filtro);
+  const ANIOS = d3.extent(canciones, c => c.anio);
+  let rango = [...ANIOS];
+  const todosLosAnios = () => rango[0] === ANIOS[0] && rango[1] === ANIOS[1];
+  const enRango = c => todosLosAnios() || c.anio >= rango[0] && c.anio <= rango[1];
+  const visibles = () => canciones.filter(c => (!filtro || c.genero === filtro) && enRango(c));
 
   // ---------- Geografía ----------
   function dibujarMapa() {
     ancho = innerWidth; alto = innerHeight;
-    const caja = movil() ? [[30, 150], [ancho - 16, alto - 40]] : [[340, 24], [ancho - 40, alto - 24]];
+    const caja = movil() ? [[30, 196], [ancho - 16, alto - 40]] : [[340, 24], [ancho - 40, alto - 24]];
     const proy = d3.geoAzimuthalEqualArea().rotate([72, 10]).fitExtent(caja, {
       type: "MultiPoint", coordinates: [[-117, 32.7], [-70, -55.5], [-34.8, -8], [-28, 18], [-56, 34]]
     });
@@ -218,10 +222,39 @@
   function filtrar() {
     cache.clear(); crearPuntos(); pintar();
     const v = visibles(), a = new Set(v.map(c => c.lugar)).size;
-    document.getElementById("cuenta").textContent =
-      `${v.length} ${v.length === 1 ? "canción" : "canciones"} de ${a} ${a === 1 ? "lugar" : "lugares"}`;
-    for (const b of filtros.children) b.setAttribute("aria-pressed", b.dataset.id === (filtro ?? ""));
+    document.getElementById("cuenta").textContent = v.length ?
+      `${v.length} ${v.length === 1 ? "canción" : "canciones"} de ${a} ${a === 1 ? "lugar" : "lugares"}` :
+      "Ninguna canción con estos filtros";
+    for (const b of filtros.children) {
+      const id = b.dataset.id, n = canciones.filter(c => (!id || c.genero === id) && enRango(c)).length;
+      b.setAttribute("aria-pressed", id === (filtro ?? ""));
+      b.classList.toggle("vacio", !n);
+      b.querySelector("small").textContent = n;
+    }
   }
+
+  // Rango de años: dos controles sobre la misma barra
+  const desde = document.getElementById("desde"), hasta = document.getElementById("hasta");
+  const barra = document.getElementById("barra"), reinicio = document.getElementById("reinicio");
+  function pintarRango() {
+    const [a, b] = rango, pct = x => (x - ANIOS[0]) / (ANIOS[1] - ANIOS[0]);
+    desde.value = a; hasta.value = b;
+    barra.style.setProperty("--a", pct(a)); barra.style.setProperty("--b", pct(b));
+    desde.style.zIndex = pct(a) > .5 ? 2 : 1;      // si se juntan a la derecha, que se pueda volver
+    document.getElementById("rango").textContent = a === b ? a : `${a} a ${b}`;
+    reinicio.hidden = todosLosAnios();
+  }
+  let cuadro;
+  function cambiarRango(r) {
+    rango = r; pintarRango();
+    cancelAnimationFrame(cuadro);
+    cuadro = requestAnimationFrame(() => { cerrar(); filtrar(); });
+  }
+  for (const e of [desde, hasta]) { e.min = ANIOS[0]; e.max = ANIOS[1]; }
+  desde.oninput = () => cambiarRango([Math.min(+desde.value, rango[1]), rango[1]]);
+  hasta.oninput = () => cambiarRango([rango[0], Math.max(+hasta.value, rango[0])]);
+  reinicio.onclick = () => { cambiarRango([...ANIOS]); desde.focus(); };
+  pintarRango();
 
   // ---------- Preview del video ----------
   const tarjeta = document.getElementById("tarjeta"), video = document.getElementById("video");
@@ -260,7 +293,7 @@
     actual = c;
     tarjeta.querySelector("h2").textContent = c.titulo;
     document.getElementById("artista").textContent = c.artista;
-    document.getElementById("lugar").textContent = `${l.ciudad}, ${l.pais} · ${GENEROS[c.genero].nombre}`;
+    document.getElementById("lugar").textContent = `${l.ciudad}, ${l.pais} · ${GENEROS[c.genero].nombre}${c.anio ? ` · ${c.anio}` : ""}`;
     const v = document.getElementById("versiones");
     v.replaceChildren(...(c.videos.length > 1 ? c.videos : []).map((id, n) => {
       const b = document.createElement("button");
