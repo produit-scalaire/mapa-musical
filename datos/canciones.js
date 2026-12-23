@@ -26,7 +26,8 @@ window.GENEROS = {
   chacarera: { nombre: "Chacarera y zamba", color: "#22cdf5" },
   joropo: { nombre: "Joropo", color: "#7dfac0" },
   flamenco: { nombre: "Flamenco", color: "#a9bcff" },
-  reggae: { nombre: "Reggae y ska", color: "#0a5a12" },
+  reggae: { nombre: "Reggae", color: "#0a5a12" },
+  ska: { nombre: "Ska", color: "#000000", centro: true },
   electronica: { nombre: "Electrónica", color: "#d61cff" },
   // Con tantos géneros el color no basta: "centro" les pone un punto blanco en medio.
   bolero: { nombre: "Bolero", color: "#ff66dd", centro: true },
@@ -125,6 +126,7 @@ window.CANCIONES = [
   ["Mi gente", "J Balvin, Willy William y Beyoncé", "medellin", "urbano", ["00v5Eiz1C5o"]],
   ["Si antes te hubiera conocido", "Karol G", "medellin", "bachata", ["QCZZwZQ4qNs"]],
   ["A Dios le pido", "Juanes", "medellin", "rock", ["kMIaYXxLnUA"]],
+  ["El pibe de mi barrio", "Doctor Krápula", "bogota", "ska", ["arddc9f__Fo", "JjjY-abZWOE"]],
   ["Sabor a mí", "Monsieur Periné", "bogota", "bolero", ["1KZ9osr-a8I", "JWfIg5QkWe8"]],
   ["Cali pachanguero", "Grupo Niche", "bogota", "salsa", ["7KxkMLAZlzw", "UwOdI15MKSA"]],
   ["Me rehúso", "Danny Ocean", "caracas", "urbano", ["aDCcLQto5BM"]],

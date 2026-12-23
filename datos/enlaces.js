@@ -3,6 +3,7 @@
 //   spotify (opcional): lo que sigue a open.spotify.com/track/
 // Si falta uno, el botón abre la búsqueda de esa plataforma.
 window.ENLACES = {
+  "arddc9f__Fo": { apple: "el-pibe-de-mi-barrio/1797575076?i=1797575247", deezer: 3240129951 },
   "v9T_MGfzq7I": { apple: "dtmf/1787022393?i=1787023936", deezer: 3171003131 },
   "hFCjGiawJi4": { apple: "envolver/1593185587?i=1593185593", deezer: 1539306892 },
   "a1Femq4NPxs": { apple: "baile-inolvidable/1787022393?i=1787022842", deezer: 3171003001 },
