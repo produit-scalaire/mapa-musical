@@ -3,6 +3,8 @@
 //   spotify (opcional): lo que sigue a open.spotify.com/track/
 // Si falta uno, el botón abre la búsqueda de esa plataforma.
 window.ENLACES = {
+  "bv7Ab_LVrkA": { apple: "dime-pajarito/1711864312?i=1711864313", deezer: 67538412 },
+  "yry3rgGlRUw": { apple: "olv%C3%ADdala/1711885396?i=1711885415", deezer: 1963948 },
   "e-CEd6xrRQc": { apple: "la-fama/1607918350?i=1607918597", deezer: 1685337397 },
   "5g2hT4GmAGU": { apple: "despech%C3%A1/1643048319?i=1643049291", deezer: 1841999507 },
   "QFs3PIZb3js": { apple: "propuesta-indecente/804145376?i=804145428", deezer: 69305455 },

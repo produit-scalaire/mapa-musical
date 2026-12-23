@@ -1,5 +1,5 @@
 // Base de datos del mapa. CANCIONES es lo que se ve: una canción favorita por artista
-// (Bad Bunny y Rosalía tienen dos, de géneros distintos).
+// (Bad Bunny, Rosalía y Binomio de Oro tienen dos).
 // OTRAS guarda el resto de la playlist y no se muestra. Para cambiar una favorita,
 // intercambia las dos líneas. Para sumar una canción nueva, agrega una línea en CANCIONES.
 //   [título, artista, lugar, género, [ids de YouTube]]
@@ -125,6 +125,8 @@ window.CANCIONES = [
   ["Rebelión", "Joe Arroyo y La Verdad", "cartagena", "salsa", ["oWBf9hfW_4Y"]],
   ["Prende la vela", "Totó la Momposina", "talaigua", "cumbia", ["LPd_ry0zaKk"]],
   ["Sin medir distancias", "Diomedes Díaz", "lajunta", "vallenato", ["lAITJiV8xbQ"]],
+  ["Dime pajarito", "Binomio de Oro", "barranquilla", "vallenato", ["bv7Ab_LVrkA"]],
+  ["Olvídala", "Binomio de Oro de América", "barranquilla", "vallenato", ["yry3rgGlRUw"]],
   ["Los caminos de la vida", "Los Diablitos", "valledupar", "vallenato", ["5L9itEadUCE"]],
   ["Nunca niegues que te amo", "Los Inquietos del Vallenato", "medellin", "vallenato", ["vNR-vEvj7_0"]],
   ["Vestido de cristal", "Kraken", "medellin", "rock", ["_TsAzJD58Yo", "I4YtarQbE7U"]],
