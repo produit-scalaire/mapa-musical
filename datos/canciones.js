@@ -47,7 +47,8 @@ window.GENEROS = {
   tinku: { nombre: "Tinku", color: "#b34700", centro: true },
   mpb: { nombre: "MPB", color: "#5b2a86", centro: true },
   samba: { nombre: "Samba", color: "#1f9d3a", centro: true },
-  bossa: { nombre: "Bossa nova", color: "#0f8fb8", centro: true }
+  bossa: { nombre: "Bossa nova", color: "#0f8fb8", centro: true },
+  nuevacancion: { nombre: "Nueva canción", color: "#4f6d8f", centro: true }
 };
 
 // isla: "espana", "canarias" o "bronx" dibuja el lugar en su recuadro aparte, fuera del continente.
@@ -99,6 +100,7 @@ window.LUGARES = {
   buenosaires:  { ciudad: "Buenos Aires", pais: "Argentina", lon: -58.40, lat: -34.61 },
   moron:        { ciudad: "Morón", pais: "Argentina", lon: -58.62, lat: -34.65 },
   quequen:      { ciudad: "Quequén", pais: "Argentina", lon: -58.70, lat: -38.53 },
+  tucuman:      { ciudad: "San Miguel de Tucumán", pais: "Argentina", lon: -65.22, lat: -26.83 },
   mendoza:      { ciudad: "Mendoza", pais: "Argentina", lon: -68.84, lat: -32.89 },
   santiago:     { ciudad: "Santiago", pais: "Chile", lon: -70.65, lat: -33.45 },
   vina:         { ciudad: "Viña del Mar", pais: "Chile", lon: -71.55, lat: -33.02 },
@@ -129,6 +131,7 @@ window.CANCIONES = [
   ["Un siglo sin ti", "Chayanne", "sanlorenzo", "balada", ["KYZlT2iYRh8"], 2003],
   ["Qué locura enamorarme de ti", "Eddie Santiago", "toaalta", "salsa", ["8npywMdv0Sw"], 1986],
   ["Suavemente", "Elvis Crespo", "guaynabo", "bachata", ["WPiEbYSF9kE"], 1998],
+  ["Gimme tha power", "Molotov", "cdmx", "rock", ["9YI4aqaVSg0"], 1997],
   ["Oye mi amor", "Maná", "guadalajara", "rock", ["h0p8yTqj8i4", "maFsao9HLgA"], 1992],
   ["Narcisista por excelencia", "PXNDX", "monterrey", "rock", ["kP6_nlTdPgI"], 2006],
   ["Limón y sal", "Julieta Venegas", "tijuana", "pop", ["fopSgMkWEUk"], 2006],
@@ -179,8 +182,10 @@ window.CANCIONES = [
   ["Luciérnagas", "Milo J y Silvio Rodríguez", "moron", "fusion", ["ObMo7H8CZRg", "zCh9S4LqDA0"], 2025],
   ["Niño", "Milo J", "moron", "fusion", ["Lg2UXs9SDx4"], 2025],
   ["Tú sin mí", "Dread Mar I", "quequen", "reggae", ["a5fHoAx12DY"], 2010],
+  ["Como la cigarra", "Mercedes Sosa", "tucuman", "nuevacancion", ["yQQLIm_ALhM", "ArcS3QeYR8s"], 1979],
   ["Lamento boliviano", "Los Enanitos Verdes", "mendoza", "rock", ["BRuHGchMrD8"], 1994],
   ["Sentimiento original", "Gondwana", "santiago", "reggae", ["4DZ2QM3xa_8"], 1997],
+  ["El derecho de vivir en paz", "Víctor Jara", "santiago", "nuevacancion", ["XkXise2bHE0"], 1971],
   ["Tren al sur", "Los Prisioneros", "santiago", "rock", ["eDipH-myZWE"], 1990],
   ["Tu falta de querer", "Mon Laferte", "vina", "cantautor", ["WT-VE9OyAJk"], 2015],
   ["Ya no sé qué hacer conmigo", "El Cuarteto de Nos", "montevideo", "rock", ["y9LlnLTH87U"], 2006],

@@ -3,6 +3,9 @@
 //   spotify (opcional): lo que sigue a open.spotify.com/track/
 // Si falta uno, el botón abre la búsqueda de esa plataforma.
 window.ENLACES = {
+  "XkXise2bHE0": { apple: "el-derecho-de-vivir-en-paz/1446646073?i=1446646079", deezer: 604528062 },
+  "yQQLIm_ALhM": { deezer: 14145743 },
+  "9YI4aqaVSg0": { deezer: 15455248 },
   "E1tOV7y94DY": { deezer: 565340102 },
   "wZL7EnZtBss": { apple: "o-que-e-o-que-e/723978344?i=723978404", deezer: 3476543 },
   "33-bMTOlvx0": { apple: "apesar-de-voce/1443381722?i=1443382288", deezer: 4676544 },
