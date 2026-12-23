@@ -1,5 +1,5 @@
 // Base de datos del mapa. CANCIONES es lo que se ve: una canción favorita por artista
-// (Bad Bunny, Rosalía, Binomio de Oro y Milo J tienen dos).
+// (Bad Bunny, Rosalía, Binomio de Oro, Milo J, Totó la Momposina y Jorge Drexler tienen dos).
 // OTRAS guarda el resto de la playlist y no se muestra. Para cambiar una favorita,
 // intercambia las dos líneas. Para sumar una canción nueva, agrega una línea en CANCIONES.
 //   [título, artista, lugar, género, [ids de YouTube]]
@@ -38,7 +38,8 @@ window.GENEROS = {
   bambuco: { nombre: "Bambuco", color: "#9977ff", centro: true },
   plena: { nombre: "Plena", color: "#ff7a5c", centro: true },
   vals: { nombre: "Vals peruano", color: "#a3001e", centro: true },
-  trova: { nombre: "Nueva trova", color: "#f2c200", centro: true }
+  trova: { nombre: "Nueva trova", color: "#f2c200", centro: true },
+  bullerengue: { nombre: "Bullerengue", color: "#00a99d", centro: true }
 };
 
 // isla: "espana", "canarias" o "bronx" dibuja el lugar en su recuadro aparte, fuera del continente.
@@ -126,6 +127,7 @@ window.CANCIONES = [
   ["La vida es un carnaval", "Celia Cruz", "habana", "salsa", ["AFYJ5axf02o"]],
   ["Waka Waka (Esto es África)", "Shakira", "barranquilla", "pop", ["dzsuE5ugxf4"]],
   ["Rebelión", "Joe Arroyo y La Verdad", "cartagena", "salsa", ["oWBf9hfW_4Y"]],
+  ["Aguacero de mayo", "Totó la Momposina", "talaigua", "bullerengue", ["goTo4yNHXWM", "IWVUBHXZ7as"]],
   ["Prende la vela", "Totó la Momposina", "talaigua", "cumbia", ["LPd_ry0zaKk"]],
   ["Sin medir distancias", "Diomedes Díaz", "lajunta", "vallenato", ["lAITJiV8xbQ"]],
   ["Dime pajarito", "Binomio de Oro", "barranquilla", "vallenato", ["bv7Ab_LVrkA"]],
@@ -156,6 +158,7 @@ window.CANCIONES = [
   ["Tren al sur", "Los Prisioneros", "santiago", "rock", ["eDipH-myZWE"]],
   ["Tu falta de querer", "Mon Laferte", "vina", "cantautor", ["WT-VE9OyAJk"]],
   ["Ya no sé qué hacer conmigo", "El Cuarteto de Nos", "montevideo", "rock", ["y9LlnLTH87U"]],
+  ["Corazón impar", "Jorge Drexler", "montevideo", "cantautor", ["vhSIbvh1Soo"]],
   ["Tinta y tiempo", "Jorge Drexler", "montevideo", "cantautor", ["rB7q0nr9VTU"]],
   ["Quédate (Music Sessions #52)", "Quevedo y Bizarrap", "laspalmas", "urbano", ["A_g3lMcWVy0"]],
   ["Fiesta pagana 2.0", "Mägo de Oz", "madrid", "rock", ["xvVLWSsKjkI"]],
@@ -214,7 +217,6 @@ window.OTRAS = [
   ["Mi buen amor", "Mon Laferte y Enrique Bunbury", "vina", "cantautor", ["13m9v78uNJk"]],
   ["Amor completo", "Mon Laferte", "vina", "cantautor", ["PQlG1gznMBE"]],
   ["Amárrame", "Mon Laferte y Juanes", "vina", "cantautor", ["l_ZyDlTfndE"]],
-  ["Corazón impar", "Jorge Drexler", "montevideo", "cantautor", ["vhSIbvh1Soo"]],
   ["Hoy toca ser feliz", "Mägo de Oz", "madrid", "rock", ["nh2_ddwSJ88"]],
   ["Deja vu", "Prince Royce y Shakira", "bronx", "bachata", ["XEvKn-QgAY0"]]
 ];
