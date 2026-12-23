@@ -3,6 +3,7 @@
 //   spotify (opcional): lo que sigue a open.spotify.com/track/
 // Si falta uno, el botón abre la búsqueda de esa plataforma.
 window.ENLACES = {
+  "0KzONZO-ppA": { apple: "reminiscencias/1555348516?i=1555348905", deezer: 1315003 },
   "4DZ2QM3xa_8": { apple: "sentimento-original/1527692468?i=1527692482", deezer: 115808020 },
   "a5fHoAx12DY": { apple: "t%C3%BA-sin-m%C3%AD/903009147?i=903009189", deezer: 82457320 },
   "HRFVs4tjAN4": { apple: "la-fuerza-del-amor/1797575076?i=1797575828", deezer: 3240130041 },
