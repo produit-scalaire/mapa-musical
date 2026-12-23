@@ -46,6 +46,7 @@ window.GENEROS = {
 };
 
 // isla: "espana", "canarias" o "bronx" dibuja el lugar en su recuadro aparte, fuera del continente.
+// isla: "mundo" lo pone en el mapita del mundo; iso es el código numérico ISO del país, para resaltarlo.
 window.LUGARES = {
   rio:          { ciudad: "Río de Janeiro", pais: "Brasil", lon: -43.20, lat: -22.91 },
   vegabaja:     { ciudad: "Vega Baja", pais: "Puerto Rico", lon: -66.39, lat: 18.44 },
@@ -80,6 +81,7 @@ window.LUGARES = {
   lajunta:      { ciudad: "La Junta", pais: "Colombia", lon: -73.08, lat: 10.72 },
   bogota:       { ciudad: "Bogotá", pais: "Colombia", lon: -74.07, lat: 4.71 },
   santacruz:    { ciudad: "Santa Cruz de la Sierra", pais: "Bolivia", lon: -63.18, lat: -17.78 },
+  milan:        { ciudad: "Milán", pais: "Italia", lon: 9.19, lat: 45.46, isla: "mundo", iso: "380" },
   guayaquil:    { ciudad: "Guayaquil", pais: "Ecuador", lon: -79.90, lat: -2.19 },
   caracas:      { ciudad: "Caracas", pais: "Venezuela", lon: -66.90, lat: 10.49 },
   buenosaires:  { ciudad: "Buenos Aires", pais: "Argentina", lon: -58.40, lat: -34.61 },
@@ -170,6 +172,7 @@ window.CANCIONES = [
   ["Tinta y tiempo", "Jorge Drexler", "montevideo", "cantautor", ["rB7q0nr9VTU"], 2022],
   ["Quédate (Music Sessions #52)", "Quevedo y Bizarrap", "laspalmas", "urbano", ["A_g3lMcWVy0"], 2022],
   ["Fiesta pagana 2.0", "Mägo de Oz", "madrid", "rock", ["xvVLWSsKjkI"], 2013],
+  ["Mi historia entre tus dedos", "Gianluca Grignani", "milan", "balada", ["aHFAXW840uM"], 1995],
   ["Corazón partío", "Alejandro Sanz", "madrid", "pop", ["ZMUqIoDtSwc"], 1997],
   ["Lobo-hombre en París", "La Unión", "madrid", "pop", ["sl4GO6pgRas", "xlNArSsLpYE"], 1984],
   ["La flaca", "Jarabe de Palo", "barcelona", "rock", ["r2g0pM3PMNQ"], 1996],

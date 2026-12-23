@@ -5,6 +5,7 @@
   const canciones = CANCIONES.map(([titulo, artista, lugar, genero, videos, anio], i) =>
     ({ i, titulo, artista, lugar, genero, videos, anio }));
   const paises = topojson.feature(MAPA, MAPA.objects.p).features;
+  const mundo = topojson.feature(window.MUNDO, window.MUNDO.objects.p).features;
   const espana = paises.find(p => p.properties.t === "e");
   const canarias = paises.find(p => p.properties.t === "k");
 
@@ -35,9 +36,14 @@
     const pEsp = proy([-39, 18]), pBx = proy([-57, 30.5]);
     const proyEsp = d3.geoAzimuthalEqualArea().rotate([3.2, -39.9]).scale(s * 1.75).translate(pEsp);
     const proyCan = d3.geoAzimuthalEqualArea().rotate([15.7, -28.3]).scale(s * 1.75).translate(proyEsp([-10.2, 34.9]));
+    // Mapita del mundo, en el Pacífico, para artistas de otros países
+    const am = movil() ? ancho * .4 : s * .47, xm = proy([-117, 32.7])[0] + am / 2 - (movil() ? 10 : 0), ym = proy([-90, movil() ? -40 : -34])[1];
+    const proyMun = d3.geoEqualEarth().rotate([-11, 0]).precision(.05).fitWidth(am, { type: "Sphere" });
+    const cm = proyMun.translate(), alM = d3.geoPath(proyMun).bounds({ type: "Sphere" })[1][1];
+    proyMun.translate([cm[0] + xm - am / 2, cm[1] + ym - alM / 2]);
     const u = s / 600;                       // unidad para los adornos
     for (const l of Object.values(LUGARES))
-      l.p = l.isla === "espana" ? proyEsp([l.lon, l.lat]) : l.isla === "canarias" ? proyCan([l.lon, l.lat]) : l.isla === "bronx" ? pBx : proy([l.lon, l.lat]);
+      l.p = l.isla === "espana" ? proyEsp([l.lon, l.lat]) : l.isla === "canarias" ? proyCan([l.lon, l.lat]) : l.isla === "bronx" ? pBx : l.isla === "mundo" ? proyMun([l.lon, l.lat]) : proy([l.lon, l.lat]);
 
     gMapa.selectAll("*").remove();
     const camino = d3.geoPath(proy), caminoEsp = d3.geoPath(proyEsp);
@@ -54,6 +60,12 @@
     ge.append("path").attr("class", "pais").attr("d", caminoCan);
     palmera(ge, proyEsp([-7.6, 40.6]), u * 1.15, -1);
     palmera(ge, proyEsp([-0.6, 38.2]), u * .95, 1);
+
+    const gm = gMapa.append("g"), caminoMun = d3.geoPath(proyMun);
+    const conCancion = new Set(canciones.map(c => LUGARES[c.lugar].iso).filter(Boolean));
+    gm.append("path").attr("class", "globo").attr("d", caminoMun({ type: "Sphere" }));
+    gm.selectAll(null).data(mundo).join("path")
+      .attr("class", d => conCancion.has(d.properties.iso) ? "pais" : "lejano").attr("d", caminoMun);
 
     // El Bronx, dibujado aparte
     const gb = gMapa.append("g"), R = 24 * u;

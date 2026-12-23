@@ -11,6 +11,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 .pais{fill:var(--tierra);stroke:#c9b88f;stroke-width:1;vector-effect:non-scaling-stroke}
 .vecino{fill:var(--vecino)}
+.globo{fill:var(--mar2);stroke:var(--arena);stroke-width:2;vector-effect:non-scaling-stroke}
+.lejano{fill:var(--vecino);stroke:var(--vecino);stroke-width:.5;vector-effect:non-scaling-stroke}
 .playa{fill:var(--arena);stroke:var(--arena);stroke-linejoin:round}
 .ola{fill:none;stroke:#7fb9b6;stroke-linecap:round}
 .adorno{pointer-events:none}
