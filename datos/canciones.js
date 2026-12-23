@@ -1,5 +1,5 @@
 // Base de datos del mapa. CANCIONES es lo que se ve: una canción favorita por artista
-// (Bad Bunny, Rosalía, Binomio de Oro, Milo J, Totó la Momposina, Jorge Drexler, Juanes, Calle 13, Los Prisioneros y Shakira tienen dos).
+// (Bad Bunny, Binomio de Oro, Milo J, Totó la Momposina, Jorge Drexler, Juanes, Calle 13, Los Prisioneros y Shakira tienen dos; Rosalía, tres).
 // OTRAS guarda el resto de la playlist y las canciones reemplazadas, y no se muestra. Para cambiar una favorita,
 // intercambia las dos líneas. Para sumar una canción nueva, agrega una línea en CANCIONES.
 //   [título, artista, lugar, género, [ids de YouTube], año, idioma]
@@ -204,6 +204,7 @@ window.CANCIONES = [
   ["Lobo-hombre en París", "La Unión", "madrid", "pop", ["sl4GO6pgRas", "xlNArSsLpYE"], 1984],
   ["La flaca", "Jarabe de Palo", "barcelona", "rock", ["r2g0pM3PMNQ"], 1996],
   ["La fama", "Rosalía y The Weeknd", "santesteve", "bachata", ["e-CEd6xrRQc"], 2021],
+  ["Divinize", "Rosalía", "santesteve", "pop", ["IwBEwq_I2gg", "OxDmGz60hws"], 2025, "Catalán e inglés"],
   ["Despechá", "Rosalía", "santesteve", "bachata", ["5g2hT4GmAGU"], 2022],
   ["Porque te vas", "Jeanette", "barcelona", "pop", ["TjUhXbGdLYo"], 1974],
   ["Aserejé", "Las Ketchup", "cordoba", "pop", ["arZZw8NyPq8"], 2002],
