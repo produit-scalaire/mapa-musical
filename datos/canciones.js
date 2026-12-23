@@ -36,7 +36,8 @@ window.GENEROS = {
   champeta: { nombre: "Champeta", color: "#99ff00", centro: true },
   currulao: { nombre: "Currulao", color: "#0033ff", centro: true },
   bambuco: { nombre: "Bambuco", color: "#9977ff", centro: true },
-  plena: { nombre: "Plena", color: "#ff7a5c", centro: true }
+  plena: { nombre: "Plena", color: "#ff7a5c", centro: true },
+  vals: { nombre: "Vals peruano", color: "#a3001e", centro: true }
 };
 
 // isla: "espana", "canarias" o "bronx" dibuja el lugar en su recuadro aparte, fuera del continente.
@@ -131,7 +132,7 @@ window.CANCIONES = [
   ["La fuerza del amor", "Doctor Krápula", "bogota", "ska", ["HRFVs4tjAN4", "2B21oX066XU"]],
   ["Sabor a mí", "Monsieur Periné", "bogota", "bolero", ["1KZ9osr-a8I", "JWfIg5QkWe8"]],
   ["Cali pachanguero", "Grupo Niche", "bogota", "salsa", ["7KxkMLAZlzw", "UwOdI15MKSA"]],
-  ["Reminiscencias", "Julio Jaramillo", "guayaquil", "bolero", ["0KzONZO-ppA"]],
+  ["Reminiscencias", "Julio Jaramillo", "guayaquil", "vals", ["0KzONZO-ppA"]],
   ["Me rehúso", "Danny Ocean", "caracas", "urbano", ["aDCcLQto5BM"]],
   ["Llorarás", "Oscar D'León", "caracas", "salsa", ["41DPpQy8_QE"]],
   ["Flaca", "Andrés Calamaro", "buenosaires", "rock", ["UCF9oHXhDMU"]],
