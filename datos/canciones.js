@@ -43,7 +43,8 @@ window.GENEROS = {
   vals: { nombre: "Vals peruano", color: "#a3001e", centro: true },
   valscol: { nombre: "Vals colombiano", color: "#6b7a00", centro: true },
   trova: { nombre: "Nueva trova", color: "#f2c200", centro: true },
-  bullerengue: { nombre: "Bullerengue", color: "#00a99d", centro: true }
+  bullerengue: { nombre: "Bullerengue", color: "#00a99d", centro: true },
+  tinku: { nombre: "Tinku", color: "#b34700", centro: true }
 };
 
 // isla: "espana", "canarias" o "bronx" dibuja el lugar en su recuadro aparte, fuera del continente.
@@ -81,6 +82,7 @@ window.LUGARES = {
   valledupar:   { ciudad: "Valledupar", pais: "Colombia", lon: -73.25, lat: 10.46 },
   lajunta:      { ciudad: "La Junta", pais: "Colombia", lon: -73.08, lat: 10.72 },
   bogota:       { ciudad: "Bogotá", pais: "Colombia", lon: -74.07, lat: 4.71 },
+  capinota:     { ciudad: "Capinota", pais: "Bolivia", lon: -66.26, lat: -17.71 },
   santacruz:    { ciudad: "Santa Cruz de la Sierra", pais: "Bolivia", lon: -63.18, lat: -17.78 },
   milan:        { ciudad: "Milán", pais: "Italia", lon: 9.19, lat: 45.46, isla: "mundo", iso: "380" },
   ayacucho:     { ciudad: "Ayacucho", pais: "Perú", lon: -74.22, lat: -13.16 },
@@ -158,6 +160,7 @@ window.CANCIONES = [
   ["Cali pachanguero", "Grupo Niche", "bogota", "salsa", ["7KxkMLAZlzw", "UwOdI15MKSA"], 1984],
   ["Reminiscencias", "Julio Jaramillo", "guayaquil", "vals", ["0KzONZO-ppA"], 1968],
   ["Por las puras", "Uchpa", "ayacucho", "rock", ["KoQJ0RnA2XY"], 2010, "Quechua"],
+  ["T'una papita", "Los Kjarkas", "capinota", "tinku", ["ooP4GFIZTc8"], 2006],
   ["La bomba", "Azul Azul", "santacruz", "pop", ["tEVyDmcF7u0", "h_xgZtLjhPg"], 1998],
   ["Me rehúso", "Danny Ocean", "caracas", "urbano", ["aDCcLQto5BM"], 2016],
   ["Llorarás", "Oscar D'León", "caracas", "salsa", ["41DPpQy8_QE"], 1975],
