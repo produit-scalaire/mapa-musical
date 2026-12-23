@@ -1,5 +1,6 @@
 // Base de datos del mapa. CANCIONES es lo que se ve: una canción favorita por artista
-// (Bad Bunny, Binomio de Oro, Milo J, Totó la Momposina, Jorge Drexler, Juanes, Calle 13, Los Prisioneros y Shakira tienen dos; Rosalía, tres).
+// (Bad Bunny, Binomio de Oro, Milo J, Totó la Momposina, Juanes, Calle 13, Los Prisioneros y Shakira tienen dos;
+// Rosalía y Jorge Drexler, tres; Residente, cinco).
 // OTRAS guarda el resto de la playlist y las canciones reemplazadas, y no se muestra. Para cambiar una favorita,
 // intercambia las dos líneas. Para sumar una canción nueva, agrega una línea en CANCIONES.
 //   [título, artista, lugar, género, [ids de YouTube], año, idioma]
@@ -118,7 +119,11 @@ window.CANCIONES = [
   ["Baile inolvidable", "Bad Bunny", "vegabaja", "salsa", ["a1Femq4NPxs", "2Y4zvxK0wYM"], 2025],
   ["Latinoamérica", "Calle 13", "sanjuan", "fusion", ["DkFJE8ZdeG8"], 2010],
   ["Ojos color sol", "Calle 13 y Silvio Rodríguez", "sanjuan", "fusion", ["1Nr_tqkMsJs"], 2014],
-  ["Desencuentro", "Residente y Soko", "sanjuan", "fusion", ["5xGqUompVVQ"], 2017],
+  ["Desencuentro", "Residente y Soko", "sanjuan", "fusion", ["5xGqUompVVQ"], 2017, "Español y francés"],
+  ["Somos anormales", "Residente", "sanjuan", "fusion", ["V4Zwm8L6Gu0", "Q4KqFlK_F2w"], 2017, "Español y tuvano"],
+  ["Una leyenda china", "Residente", "sanjuan", "fusion", ["YSrWL3QfXmw"], 2017, "Español y chino"],
+  ["Dagombas en Tamale", "Residente", "sanjuan", "fusion", ["f_pWxYJzmho", "y7HWRnSrNfE"], 2017],
+  ["This is Not America", "Residente e Ibeyi", "sanjuan", "fusion", ["G3eRxkk3n9g", "GK87AKIPyZY"], 2022],
   ["Salió el sol", "Don Omar", "sanjuan", "urbano", ["Z-3su2ov8Vg"], 2006],
   ["Casi te envidio", "Andy Montañez", "sanjuan", "salsa", ["mScG_BVjM0g"], 1988],
   ["Pepas", "Farruko", "bayamon", "urbano", ["y8trd3gjJt0"], 2021],
@@ -188,6 +193,7 @@ window.CANCIONES = [
   ["Tren al sur", "Los Prisioneros", "santiago", "rock", ["eDipH-myZWE"], 1990],
   ["Tu falta de querer", "Mon Laferte", "vina", "cantautor", ["WT-VE9OyAJk"], 2015],
   ["Ya no sé qué hacer conmigo", "El Cuarteto de Nos", "montevideo", "rock", ["y9LlnLTH87U"], 2006],
+  ["Bolivia", "Jorge Drexler y Caetano Veloso", "montevideo", "cumbia", ["UiApdSRgrP4", "TXdkW1SY17c"], 2014],
   ["Corazón impar", "Jorge Drexler", "montevideo", "cantautor", ["vhSIbvh1Soo"], 2022],
   ["Tinta y tiempo", "Jorge Drexler", "montevideo", "cantautor", ["rB7q0nr9VTU"], 2022],
   ["Quédate (Music Sessions #52)", "Quevedo y Bizarrap", "laspalmas", "urbano", ["A_g3lMcWVy0"], 2022],

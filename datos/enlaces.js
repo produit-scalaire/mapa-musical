@@ -3,6 +3,11 @@
 //   spotify (opcional): lo que sigue a open.spotify.com/track/
 // Si falta uno, el botón abre la búsqueda de esa plataforma.
 window.ENLACES = {
+  "V4Zwm8L6Gu0": { apple: "somos-anormales/1214464925?i=1214465031", deezer: 145426842 },
+  "YSrWL3QfXmw": { deezer: 145426846 },
+  "f_pWxYJzmho": { apple: "dagombas-en-tamale/1214464925?i=1214465179", deezer: 145426850 },
+  "G3eRxkk3n9g": { apple: "this-is-not-america-feat-ibeyi/1614363159?i=1614363166", deezer: 1685875207 },
+  "UiApdSRgrP4": { deezer: 76114516 },
   "IwBEwq_I2gg": { apple: "divinize/1848167516?i=1848167523", deezer: 3640140912 },
   "3BwJBUwTRo4": { deezer: 76066880 },
   "5_dtgsbQlYg": { apple: "por-que-no-se-van/1102889296?i=1102889340", deezer: 122757262 },
